@@ -43,6 +43,7 @@ try {
     assert.deepEqual(route.request().postDataJSON(),{
       name:'Portfolio test',email:'test@example.com',projectType:'web_dev',
       message:'Automated test intercepted locally. Never sent.',source:'tego-saputra-portfolio',
+      _gotcha:'',
     },'Send all contact details to the configured endpoint')
     await delay(350)
     if (formMode === 'network') return route.abort('failed')
@@ -145,6 +146,18 @@ try {
   await section(page,'contact')
   await page.getByRole('button',{name:'Send message',exact:true}).click()
   assert.equal(postCount,0,'Invalid form must not send')
+  await page.locator('[name=name]').fill('Portfolio test')
+  await page.locator('[name=email]').fill('test@example.com')
+  await page.locator('[name=message]').fill('Automated test intercepted locally. Never sent.')
+  const honeypot=page.locator('[name=_gotcha]')
+  assert.equal(await honeypot.isVisible(),false,'Honeypot is hidden from visitors')
+  assert.equal(await honeypot.getAttribute('tabindex'),'-1','Honeypot does not receive keyboard focus')
+  await honeypot.evaluate(input=>{input.value='Filled by a bot'})
+  await page.getByRole('button',{name:'Send message',exact:true}).click()
+  await until(async()=> (await page.locator('.form-toast').count())>0,'Honeypot status missing')
+  assert((await page.locator('.form-toast').innerText()).includes('Message not sent.'))
+  assert.equal(postCount,0,'A filled honeypot must not send a request')
+  await honeypot.evaluate(input=>{input.value=''})
   for(const mode of ['success','server','network','rate-limit']) {
     formMode=mode
     await page.locator('[name=name]').fill('Portfolio test')

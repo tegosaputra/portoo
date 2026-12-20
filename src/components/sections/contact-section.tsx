@@ -44,10 +44,15 @@ export function ContactSection() {
       projectType: String(data.project_type || "web_dev").trim(),
       message: String(data.message || "").trim(),
       source: "tego-saputra-portfolio",
+      _gotcha: String(data._gotcha || "").trim(),
     }
 
     if (!form.reportValidity() || !payload.name || !payload.email || !payload.message) {
       setToast("Please enter your name, email address, and project details.")
+      return
+    }
+    if (payload._gotcha) {
+      setToast("Message not sent. Please reload the page and try again.")
       return
     }
     if (!configured) {
@@ -132,6 +137,12 @@ export function ContactSection() {
                 viewport={{ once: true }}
                 variants={staggerContainer}
               >
+                <div hidden aria-hidden="true">
+                  <label>
+                    Leave this field empty
+                    <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
+                  </label>
+                </div>
                 <div className="contact-form-two-col">
                   <motion.label variants={staggerItem}>
                     Name

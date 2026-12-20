@@ -20,6 +20,8 @@ Buka alamat lokal yang ditampilkan Vite. Form kontak mengirim pesan langsung lew
 
 Alamat penerima dan notifikasi email dikelola di dashboard Formspree. Pastikan form tersebut mengarah ke `tegosaputra02@gmail.com` dan alamat penerima sudah terverifikasi. Form menampilkan sukses setelah Formspree menerima permintaan; jika jaringan atau layanan gagal, isian tetap tersedia untuk dicoba lagi. Setelah mengubah kode atau environment, jalankan build dan deploy ulang agar website online memakai perubahan terbaru.
 
+Form memakai kolom tersembunyi `_gotcha` untuk menangkap bot yang mengisi semua kolom. Jika kolom ini terisi, browser tidak mengirim permintaan; nilai kolom juga disertakan dalam payload untuk pemeriksaan honeypot oleh Formspree. Perlindungan ini sederhana dan dapat dilewati oleh bot yang mengirim langsung ke endpoint. Pengaturan penyaringan isi pesan oleh Formshield dikelola terpisah di dashboard Formspree; perubahan kode tidak mematikan filter tersebut. Jika Formshield dimatikan, pesan tidak lagi disaring oleh model isi pesan tersebut, sehingga spam juga dapat diteruskan. Penyaringan Gmail dan batas layanan Formspree tetap dapat memengaruhi penerimaan email.
+
 ## Pemeriksaan
 
 ```bash
