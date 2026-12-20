@@ -55,13 +55,14 @@ try {
   await page.locator('#home h1').waitFor()
   for (const id of ['certificates','tech','portfolio','about']) assert.equal(await page.locator(`.hero-layer-tab[href="#${id}"]`).count(),1)
 
+  assert.equal(await page.getByRole('link', { name: 'GitHub / tegosaputra', exact: true }).getAttribute('href'), 'https://github.com/tegosaputra')
   const names = ['ABSENAPEL','CARIMAKAN','POINTER PHOTOBOOTH','DECORMOMENT.BDL','VENUECONNECT POLINELA','SIM ORMAWA & HMJ']
   const repos = [
-    'https://github.com/tegokkk/ABSENAPEL',
-    'https://github.com/tegokkk/CARIMAKAN',
-    'https://github.com/tegokkk/PHOTOBOOTH1',
-    'https://github.com/tegokkk/DECORMOMENT.BDL',
-    'https://github.com/tegokkk/venueconnect',
+    'https://github.com/tegosaputra/ABSENAPEL',
+    'https://github.com/tegosaputra/CARIMAKAN',
+    'https://github.com/tegosaputra/PHOTOBOOTH1',
+    'https://github.com/tegosaputra/DECORMOMENT.BDL',
+    'https://github.com/tegosaputra/venueconnect',
     'https://github.com/Rezafahmi17/pengelolaan-ormawa-hmj-dan-hima',
   ]
   let projectGeometry
@@ -111,7 +112,7 @@ try {
   const card=page.locator('.lanyard-card')
   await card.focus(); await page.keyboard.press('Space'); assert.equal(await card.getAttribute('aria-pressed'),'true')
   const cv=page.getByRole('button',{name:'Preview CV',exact:true})
-  await cv.click(); assert.equal(await page.locator('.cv-frame').getAttribute('src'),'/assets/tego-saputra-cv.pdf?v=20261207-team-template-v3'); await closeDialog(page,cv)
+  await cv.click(); assert.equal(await page.locator('.cv-frame').getAttribute('src'),'/assets/tego-saputra-cv.pdf?v=20261207-team-template-v4'); await closeDialog(page,cv)
 
   await section(page,'certificates')
   const gallery=page.locator('[data-slot="picture-rail-gallery"]')

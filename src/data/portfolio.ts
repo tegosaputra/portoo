@@ -23,12 +23,15 @@ const profile: Profile = {
   tagline:
     "Membangun aplikasi web full-stack dari rancangan antarmuka, logika API, hingga skema database. Fokus pada kode yang terstruktur, kinerja ringan, dan pengalaman pengguna yang nyaman.",
   photo: "/assets/profile-tego.jpeg",
-  cv: "/assets/tego-saputra-cv.pdf?v=20261207-team-template-v3",
+  cv: "/assets/tego-saputra-cv.pdf?v=20261207-team-template-v4",
   formspreeEndpoint: formEndpoint,
 }
 
+const githubUsername = "tegosaputra"
+const githubUrl = `https://github.com/${githubUsername}`
+
 const socials: Social[] = [
-  { label: "GitHub", href: "https://github.com/tegokkk", icon: Code2 },
+  { label: "GitHub", href: githubUrl, icon: Code2 },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/tego-saputra-893782383/",
@@ -138,7 +141,7 @@ const projects: Project[] = [
       "Manajemen skema database dan relasi data menggunakan Prisma ORM",
     ],
     live: "https://projekmandiri.netlify.app",
-    repo: "https://github.com/tegokkk/ABSENAPEL",
+    repo: `${githubUrl}/ABSENAPEL`,
   },
   {
     slug: "carimakan",
@@ -218,7 +221,7 @@ const projects: Project[] = [
       "Eksplorasi estetika retro modern menggunakan CSS modular dan animasi ringan",
     ],
     live: "https://carimakan2.netlify.app",
-    repo: "https://github.com/tegokkk/CARIMAKAN",
+    repo: `${githubUrl}/CARIMAKAN`,
   },
   {
     slug: "photobooth",
@@ -273,7 +276,7 @@ const projects: Project[] = [
       "Integrasi penyimpanan objek S3-compatible (Cloudflare R2 / B2) dengan akses token privat dan retensi otomatis",
     ],
     live: "https://photobooth1-swart.vercel.app/",
-    repo: "https://github.com/tegokkk/PHOTOBOOTH1",
+    repo: `${githubUrl}/PHOTOBOOTH1`,
   },
   {
     slug: "decormoment",
@@ -328,7 +331,7 @@ const projects: Project[] = [
       "Penerapan struktur meta tag SEO untuk visibilitas penelusuran daerah tertentu",
     ],
     live: "https://decormoment-bdl.vercel.app/",
-    repo: "https://github.com/tegokkk/DECORMOMENT.BDL",
+    repo: `${githubUrl}/DECORMOMENT.BDL`,
   },
   {
     slug: "venueconnect",
@@ -383,7 +386,7 @@ const projects: Project[] = [
       "Setup produksi full-stack di VPS Ubuntu dengan Nginx reverse proxy, PM2, SSL Let's Encrypt, dan cron backup otomatis",
     ],
     live: "https://veneuconnect.web.id/",
-    repo: "https://github.com/tegokkk/venueconnect",
+    repo: `${githubUrl}/venueconnect`,
   },
   {
     slug: "sim-ormawa-hmj",
@@ -608,6 +611,7 @@ const techIconMap: Record<string, string> = {
 export {
   certificate,
   certificates,
+  githubUsername,
   heroTech,
   navItems,
   profile,

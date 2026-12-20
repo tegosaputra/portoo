@@ -8,7 +8,7 @@ Portfolio website for Tego Saputra, a full-stack web developer focused on React,
 - [Projects](https://tegosaputra.web.id/#portfolio)
 - [Contact](https://tegosaputra.web.id/#contact)
 - [CV](https://tegosaputra.web.id/assets/tego-saputra-cv.pdf)
-- [GitHub](https://github.com/tegokkk)
+- [GitHub](https://github.com/tegosaputra)
 - [LinkedIn](https://www.linkedin.com/in/tego-saputra-893782383/)
 
 ## Project Highlights
