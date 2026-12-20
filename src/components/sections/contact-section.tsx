@@ -9,7 +9,6 @@ import { staggerContainer, staggerItem } from "@/lib/motion"
 export function ContactSection() {
   const reduced = useReducedMotion()
   const [toast, setToast] = useState("")
-  const [fallbackHref, setFallbackHref] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const [copied, setCopied] = useState(false)
   const configured = Boolean(profile.formspreeEndpoint)
@@ -47,24 +46,17 @@ export function ContactSection() {
       source: "tego-saputra-portfolio",
     }
 
-    if (!payload.name || !payload.message) {
-      setFallbackHref("")
-      setToast("Please enter your name and project details.")
+    if (!form.reportValidity() || !payload.name || !payload.email || !payload.message) {
+      setToast("Please enter your name, email address, and project details.")
       return
     }
-    const preparedEmail = `mailto:${profile.email}?subject=${encodeURIComponent(
-      `Project note from ${payload.name}`,
-    )}&body=${encodeURIComponent(`${payload.message}\n\nProject type: ${payload.projectType}\nReply to: ${payload.email}`)}`
     if (!configured) {
-      setFallbackHref(preparedEmail)
-      window.location.href = preparedEmail
-      setToast("Continue in your email app to send the message. If it doesn't open, use the direct email link above.")
+      setToast("Messaging is temporarily unavailable. Please try again later.")
       return
     }
 
     setSubmitting(true)
     setToast("")
-    setFallbackHref("")
     try {
       const response = await fetch(profile.formspreeEndpoint, {
         method: "POST",
@@ -72,12 +64,15 @@ export function ContactSection() {
         body: JSON.stringify(payload),
         signal: AbortSignal.timeout(15000),
       })
+      if (response.status === 429) {
+        setToast("Message not sent. Too many requests; please wait a moment and try again.")
+        return
+      }
       if (!response.ok) throw new Error("Form request failed")
       form.reset()
       setToast("Message sent. I’ll reply to your email soon!")
     } catch {
-      setFallbackHref(preparedEmail)
-      setToast("Message not sent. Please try again or email me directly.")
+      setToast("Message not sent. Please try again. Your details have been kept in the form.")
     } finally {
       setSubmitting(false)
     }
@@ -126,7 +121,7 @@ export function ContactSection() {
             <div className="folder-tab contact-folder-tab">Inquiry.form</div>
             <div className="inquiry-form-panel">
               <p className="form-status">
-                {configured ? "Contact form is ready." : "Your email app will open with a prepared message."}
+                {configured ? "Send a message directly from this form." : "Messaging is temporarily unavailable. Please try again later."}
               </p>
               <motion.form
                 className="contact-form"
@@ -161,14 +156,13 @@ export function ContactSection() {
                     <textarea name="message" aria-label="Message" rows={5} placeholder="Describe your project, timeline, and goals..." required />
                 </motion.label>
                 <motion.div className="contact-submit-row" variants={staggerItem}>
-                  <button className="primary-button" type="submit" disabled={submitting}>
+                  <button className="primary-button" type="submit" disabled={submitting || !configured}>
                     <Send size={16} /> {submitting ? "Sending" : "Send message"}
                   </button>
                 </motion.div>
               </motion.form>
               {toast ? <div className="form-toast" role="status">
                 {toast}
-                {fallbackHref ? <a className="form-fallback-link" href={fallbackHref}>Open prepared email</a> : null}
               </div> : null}
             </div>
           </div>

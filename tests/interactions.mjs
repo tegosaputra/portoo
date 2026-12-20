@@ -46,12 +46,12 @@ try {
  assert.notEqual(await page.locator('[data-hang="2"]').getAttribute('style'),before,'Dragging moves frame along rail')
  await page.mouse.up();assert.equal(await page.getByRole('dialog').count(),0,'Drag does not open a certificate')
  await scroll(page,'contact')
- assert((await page.locator('.form-status').innerText()).toLowerCase().includes('email app'))
- let posts=0;await page.route('**/*',route=>{if(route.request().method()==='POST'){posts++;return route.abort()}return route.continue()})
- await page.locator('[name=name]').fill('Fallback check');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Check email handoff only.');
+ assert((await page.locator('.form-status').innerText()).toLowerCase().includes('send a message directly from this form.'))
+ let posts=0;await page.route('**/*',route=>{if(route.request().method()==='POST'){posts++;assert.equal(route.request().url(),'https://formspree.io/f/mpqgyevk');assert.equal(route.request().postDataJSON().email,'test@example.com');return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true})})}return route.continue()})
+ await page.locator('[name=name]').fill('Direct delivery check');await page.locator('[name=email]').fill('test@example.com');await page.locator('[name=message]').fill('Local mock only. Never sent.');
  await page.getByRole('button',{name:'Send message',exact:true}).click();await page.locator('.form-toast').waitFor()
- assert((await page.locator('.form-toast').innerText()).includes('Continue in your email app'))
- assert.equal(posts,0)
+ assert((await page.locator('.form-toast').innerText()).includes('Message sent.'))
+ assert.equal(posts,1,'Default endpoint sends directly even without an env override')
  const touch=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true})
  touch.on('pageerror',e=>errors.push(e.message))
  await touch.goto('http://127.0.0.1:5175');await touch.locator('[data-gp-ready]').waitFor();await delay(1000)
@@ -84,6 +84,6 @@ try {
  assert(Math.abs((await touch.locator('#contact').boundingBox()).y-96)<10,'Touch menu navigates')
  await touch.screenshot({path:'artifacts/audit/contact-touch.png'})
  assert.deepEqual(errors,[])
- console.log('PASS: normal motion, WORK wheel/entry, header navigation, deck buttons/direct selection, backdrop, ID drag, email fallback (no POST), touch intro/gallery/modal/deck/flip/mobile navigation.')
+ console.log('PASS: normal motion, WORK wheel/entry, header navigation, deck buttons/direct selection, backdrop, ID drag, direct form delivery (mocked POST with no env override), touch intro/gallery/modal/deck/flip/mobile navigation.')
 }finally{if(browser)await browser.close();if(server.pid)spawnSync('taskkill',['/pid',String(server.pid),'/t','/f'],{stdio:'ignore'})}
 

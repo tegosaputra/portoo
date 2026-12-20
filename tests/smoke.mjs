@@ -39,9 +39,14 @@ try {
   let formMode = 'success'
   await context.route(endpoint, async route => {
     postCount++
+    assert.equal(route.request().method(),'POST')
+    assert.deepEqual(route.request().postDataJSON(),{
+      name:'Portfolio test',email:'test@example.com',projectType:'web_dev',
+      message:'Automated test intercepted locally. Never sent.',source:'tego-saputra-portfolio',
+    },'Send all contact details to the configured endpoint')
     await delay(350)
     if (formMode === 'network') return route.abort('failed')
-    await route.fulfill({status:formMode === 'success' ? 200 : 422,contentType:'application/json',body:JSON.stringify({ok:formMode==='success'})})
+    await route.fulfill({status:formMode === 'success' ? 200 : formMode === 'rate-limit' ? 429 : 422,contentType:'application/json',body:JSON.stringify({ok:formMode==='success'})})
   })
   const page = await context.newPage()
   const errors = []
@@ -140,20 +145,21 @@ try {
   await section(page,'contact')
   await page.getByRole('button',{name:'Send message',exact:true}).click()
   assert.equal(postCount,0,'Invalid form must not send')
-  for(const mode of ['success','server','network']) {
+  for(const mode of ['success','server','network','rate-limit']) {
     formMode=mode
     await page.locator('[name=name]').fill('Portfolio test')
     await page.locator('[name=email]').fill('test@example.com')
     await page.locator('[name=message]').fill('Automated test intercepted locally. Never sent.')
     await page.getByRole('button',{name:'Send message',exact:true}).click()
     await page.getByRole('button',{name:'Sending',exact:true}).waitFor()
+    assert(await page.getByRole('button',{name:'Sending',exact:true}).isDisabled(),'Prevent duplicate submissions while sending')
     await until(async()=> (await page.locator('.form-toast').count())>0,'Form status missing')
     assert((await page.locator('.form-toast').innerText()).includes(mode==='success'?'Message sent.':'Message not sent.'))
-    const preparedEmail=page.getByRole('link',{name:'Open prepared email',exact:true})
-    if(mode==='success') assert.equal(await preparedEmail.count(),0,'No email fallback after success')
-    else assert((await preparedEmail.getAttribute('href')).startsWith('mailto:tegosaputra02@gmail.com?'),'Failed form offers prepared email')
+    assert.equal(await page.getByRole('link',{name:'Open prepared email',exact:true}).count(),0,'Form never opens an email app')
+    assert.equal(await page.locator('[name=message]').inputValue(),mode==='success'?'':'Automated test intercepted locally. Never sent.','Only reset after successful delivery')
+    assert(await page.getByRole('button',{name:'Send message',exact:true}).isEnabled(),'Allow retry after failure')
   }
-  assert.equal(postCount,3)
+  assert.equal(postCount,4)
   await fs.mkdir('artifacts/audit',{recursive:true})
   const widths=[320,360,430,768,980,1024,1280,1440,2560]
   for(const width of widths) {

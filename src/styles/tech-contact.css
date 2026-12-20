@@ -364,16 +364,6 @@
   font-size: 10px;
 }
 
-.form-fallback-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 6px;
-  color: var(--blue);
-  font-size: 12px;
-  text-decoration: underline;
-}
-
 .contact-side-info {
   display: grid;
   align-content: start;

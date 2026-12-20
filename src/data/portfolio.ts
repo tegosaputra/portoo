@@ -10,7 +10,8 @@ import type {
   TimelineEntry,
 } from "./types"
 
-const configuredFormEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() ?? ""
+// Form IDs are public. Keep the portfolio form working in deployments without an env override.
+const configuredFormEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/mpqgyevk"
 const formEndpoint = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]+$/.test(configuredFormEndpoint)
   ? configuredFormEndpoint
   : ""
