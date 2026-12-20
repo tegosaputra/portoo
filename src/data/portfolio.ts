@@ -29,17 +29,20 @@ const profile: Profile = {
 
 const githubUsername = "tegosaputra"
 const githubUrl = `https://github.com/${githubUsername}`
+const instagramUsername = "tegosptraa_"
 
 const socials: Social[] = [
-  { label: "GitHub", href: githubUrl, icon: Code2 },
+  { label: "GitHub", handle: githubUsername, href: githubUrl, icon: Code2 },
   {
     label: "LinkedIn",
+    handle: "Tego",
     href: "https://www.linkedin.com/in/tego-saputra-893782383/",
     icon: Globe2,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/tegosaputra_?igsh=Z2FhZ2ExM2djcTBx&utm_source=qr",
+    handle: `@${instagramUsername}`,
+    href: `https://www.instagram.com/${instagramUsername}/`,
     icon: AtSign,
   },
   { label: "Email", href: "mailto:tegosaputra02@gmail.com", icon: Mail },
@@ -611,7 +614,6 @@ const techIconMap: Record<string, string> = {
 export {
   certificate,
   certificates,
-  githubUsername,
   heroTech,
   navItems,
   profile,

@@ -15,6 +15,7 @@ export interface Profile {
 
 export interface Social {
   label: string
+  handle?: string
   href: string
   icon: LucideIcon
 }

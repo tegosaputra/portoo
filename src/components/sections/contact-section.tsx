@@ -1,9 +1,9 @@
 import type { FormEvent } from "react"
 import { useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
-import { Check, Code2, Copy, Globe2, Mail, Send } from "lucide-react"
+import { Check, Copy, Mail, Send } from "lucide-react"
 import { SectionReveal } from "@/components/section-reveal"
-import { githubUsername, profile, socials } from "@/data/portfolio"
+import { profile, socials } from "@/data/portfolio"
 import { staggerContainer, staggerItem } from "@/lib/motion"
 
 export function ContactSection() {
@@ -111,8 +111,11 @@ export function ContactSection() {
                 <span>{copied ? "Email berhasil disalin!" : "Salin Email"}</span>
               </button>
             </div>
-            <a href={contactSocials[0]?.href ?? "#"} target="_blank" rel="noopener noreferrer"><Code2 size={17} /> GitHub / {githubUsername}</a>
-            <a href={contactSocials[1]?.href ?? "#"} target="_blank" rel="noopener noreferrer"><Globe2 size={17} /> LinkedIn / Tego</a>
+            {contactSocials.map(({ label, handle, href, icon: Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                <Icon size={17} aria-hidden="true" /> {label}{handle && ` / ${handle}`}
+              </a>
+            ))}
           </aside>
         </div>
 
