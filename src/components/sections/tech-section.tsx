@@ -10,7 +10,7 @@ export function TechSection() {
       <SectionReveal className="paper-sheet tech-paper">
         <div className="tech-heading">
           <div className="section-title-row compact">
-            <h2>Stack</h2>
+            <h2>Tech Stack</h2>
             <span />
             <p>Core Catalog</p>
           </div>
@@ -48,7 +48,9 @@ export function TechSection() {
                   <span key={tool} className="tech-icon">
                     {techIconMap[tool] ? (
                       <img src={techIconMap[tool]} alt="" width="20" height="20" loading="lazy" />
-                    ) : null}
+                    ) : (
+                      <span className="tech-dot" aria-hidden="true" />
+                    )}
                     {tool}
                   </span>
                 ))}

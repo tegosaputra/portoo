@@ -75,7 +75,7 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
                 <div>
                   <span>Education</span>
                   <strong>{education?.program}</strong>
-                  <small>{education?.period}</small>
+                  <small>{education?.institution} · {education?.period}</small>
                 </div>
                 <div>
                   <span>Experience</span>

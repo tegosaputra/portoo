@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,14 +10,14 @@
     <meta name="theme-color" content="#003e7f" />
     <meta name="author" content="Tego Saputra" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://tegosaputra.web.id/" />
+    <link rel="canonical" href="https://www.tegosaputra.web.id/" />
     <meta property="og:title" content="Tego Saputra | Full-Stack Web Developer" />
     <meta
       property="og:description"
       content="Jelajahi proyek aplikasi web, pengalaman, sertifikasi, dan CV Tego Saputra."
     />
-    <meta property="og:url" content="https://tegosaputra.web.id/" />
-    <meta property="og:image" content="https://tegosaputra.web.id/og-image.png?v=20261207" />
+    <meta property="og:url" content="https://www.tegosaputra.web.id/" />
+    <meta property="og:image" content="https://www.tegosaputra.web.id/og-image.png?v=20261207" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -31,7 +31,7 @@
       name="twitter:description"
       content="Jelajahi proyek aplikasi web, pengalaman, sertifikasi, dan CV Tego Saputra."
     />
-    <meta name="twitter:image" content="https://tegosaputra.web.id/og-image.png?v=20261207" />
+    <meta name="twitter:image" content="https://www.tegosaputra.web.id/og-image.png?v=20261207" />
     <meta name="twitter:image:alt" content="Tego Saputra, Full-Stack Web Developer — tegosaputra.web.id" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,12 +45,17 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "https://tegosaputra.web.id/#person",
+            "@id": "https://www.tegosaputra.web.id/#person",
             "name": "Tego Saputra",
             "jobTitle": "Full-Stack Web Developer & Software Engineer",
             "email": "mailto:tegosaputra02@gmail.com",
-            "url": "https://tegosaputra.web.id/",
-            "image": "https://tegosaputra.web.id/assets/profile-tego.jpeg",
+            "telephone": "+62-852-1321-4795",
+            "url": "https://www.tegosaputra.web.id/",
+            "image": "https://www.tegosaputra.web.id/assets/profile-tego.jpeg",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Politeknik Negeri Lampung"
+            },
             "sameAs": [
               "https://github.com/tegosaputra",
               "https://www.linkedin.com/in/tego-saputra-893782383/",
@@ -70,43 +75,107 @@
           },
           {
             "@type": "WebSite",
-            "@id": "https://tegosaputra.web.id/#website",
+            "@id": "https://www.tegosaputra.web.id/#website",
             "name": "Tego Saputra Portfolio",
-            "url": "https://tegosaputra.web.id/",
+            "url": "https://www.tegosaputra.web.id/",
             "inLanguage": "id-ID",
-            "author": { "@id": "https://tegosaputra.web.id/#person" }
+            "author": { "@id": "https://www.tegosaputra.web.id/#person" }
           },
           {
             "@type": "CreativeWork",
-            "@id": "https://tegosaputra.web.id/#absenapel",
+            "@id": "https://www.tegosaputra.web.id/#absenapel",
             "name": "ABSENAPEL",
             "description": "Web absensi apel digital dengan validasi GPS, selfie sebagai bukti hadir, pengajuan izin, dan admin dashboard.",
             "url": "https://projekmandiri.netlify.app",
             "codeRepository": "https://github.com/tegosaputra/ABSENAPEL",
-            "image": "https://tegosaputra.web.id/assets/project-absenapel.png",
-            "creator": { "@id": "https://tegosaputra.web.id/#person" },
+            "image": "https://www.tegosaputra.web.id/assets/project-absenapel.png",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
             "keywords": "React, Vite, Tailwind CSS, Node.js, Express, Prisma, PostgreSQL, Supabase"
           },
           {
             "@type": "CreativeWork",
-            "@id": "https://tegosaputra.web.id/#carimakan",
+            "@id": "https://www.tegosaputra.web.id/#carimakan",
             "name": "CARIMAKAN",
             "description": "Web pemesanan makanan lokal dengan katalog menu, cart, checkout, riwayat, favorit, review, dan admin panel.",
             "url": "https://carimakan2.netlify.app",
             "codeRepository": "https://github.com/tegosaputra/CARIMAKAN",
-            "image": "https://tegosaputra.web.id/assets/project-carimakan.png",
-            "creator": { "@id": "https://tegosaputra.web.id/#person" },
+            "image": "https://www.tegosaputra.web.id/assets/project-carimakan.png",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
             "keywords": "React, Vite, Tailwind CSS, GSAP, Lenis, Node.js, Express, Prisma, PostgreSQL, Supabase"
           },
           {
+            "@type": "CreativeWork",
+            "@id": "https://www.tegosaputra.web.id/#photobooth",
+            "name": "POINTER PHOTOBOOTH",
+            "description": "Aplikasi kiosk photobooth berbasis browser dengan live framing overlay, retake per kolom, cetak 4R 300 DPI via Print Bridge, dan cloud share QR bertoken.",
+            "url": "https://photobooth1-swart.vercel.app/",
+            "codeRepository": "https://github.com/tegosaputra/PHOTOBOOTH1",
+            "image": "https://www.tegosaputra.web.id/assets/project-photobooth.png",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
+            "keywords": "Next.js, React, TypeScript, Tailwind CSS, Express, Prisma ORM, PostgreSQL, Cloudflare R2"
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://www.tegosaputra.web.id/#decormoment",
+            "name": "DECORMOMENT.BDL",
+            "description": "Katalog interaktif sewa papan akrilik di Bandar Lampung yang langsung terhubung ke chat WhatsApp dengan format pesanan otomatis.",
+            "url": "https://decormoment-bdl.vercel.app/",
+            "codeRepository": "https://github.com/tegosaputra/DECORMOMENT.BDL",
+            "image": "https://www.tegosaputra.web.id/assets/project-decormoment.png",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
+            "keywords": "Next.js, React, CSS Modules, Lenis, Local SEO"
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://www.tegosaputra.web.id/#venueconnect",
+            "name": "VENUECONNECT POLINELA",
+            "description": "Portal reservasi, peminjaman internal, dan penyewaan 15 gedung Politeknik Negeri Lampung dengan proteksi anti-bentrok PostgreSQL btree_gist.",
+            "url": "https://veneuconnect.web.id/",
+            "codeRepository": "https://github.com/tegosaputra/venueconnect",
+            "image": "https://www.tegosaputra.web.id/assets/project-venueconnect.jpg",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
+            "keywords": "Next.js, React, Tailwind CSS, Better Auth, Prisma ORM, PostgreSQL, Nginx"
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://www.tegosaputra.web.id/#sim-ormawa-hmj",
+            "name": "SIM ORMAWA & HMJ",
+            "description": "Portal manajemen organisasi mahasiswa Multi-Tenant untuk Politeknik Negeri Lampung (8 jurusan, 43 prodi), tercatat resmi HKI No. 001584450.",
+            "url": "https://sim-ormawa-polinela.vercel.app/",
+            "codeRepository": "https://github.com/Rezafahmi17/pengelolaan-ormawa-hmj-dan-hima",
+            "image": "https://www.tegosaputra.web.id/assets/project-sim-ormawa.jpg",
+            "creator": { "@id": "https://www.tegosaputra.web.id/#person" },
+            "keywords": "Next.js, React, TypeScript, Tailwind CSS, Express, Prisma ORM, MySQL, Multi-Tenant"
+          },
+          {
             "@type": "EducationalOccupationalCredential",
-            "@id": "https://tegosaputra.web.id/#ai-foundations-certificate",
+            "@id": "https://www.tegosaputra.web.id/#hki-smart-attendance",
+            "name": "HKI — SMART ATTENDANCE (No. 001678309)",
+            "credentialCategory": "copyright",
+            "recognizedBy": { "@type": "Organization", "name": "Kementerian Hukum Republik Indonesia" },
+            "url": "https://www.tegosaputra.web.id/assets/hki-smart-attendance.pdf",
+            "image": "https://www.tegosaputra.web.id/assets/hki-smart-attendance.png",
+            "recipient": { "@id": "https://www.tegosaputra.web.id/#person" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "@id": "https://www.tegosaputra.web.id/#hki-ormawa-hmj",
+            "name": "HKI — SIM ORMAWA & HMJ Multi-Tenant (No. 001584450)",
+            "credentialCategory": "copyright",
+            "recognizedBy": { "@type": "Organization", "name": "Kementerian Hukum Republik Indonesia" },
+            "url": "https://www.tegosaputra.web.id/assets/hki-ormawa-hmj.pdf",
+            "image": "https://www.tegosaputra.web.id/assets/hki-ormawa-hmj.png",
+            "recipient": { "@id": "https://www.tegosaputra.web.id/#person" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "@id": "https://www.tegosaputra.web.id/#ai-foundations-certificate",
             "name": "AI Foundations",
             "credentialCategory": "certificate",
             "recognizedBy": { "@type": "Organization", "name": "OpenAI Academy" },
             "url": "https://academy.openai.com/public/certificate/qcvcdqayjl",
-            "image": "https://tegosaputra.web.id/assets/certificate-qcvcdqayjl.png",
-            "recipient": { "@id": "https://tegosaputra.web.id/#person" }
+            "image": "https://www.tegosaputra.web.id/assets/certificate-qcvcdqayjl.png",
+            "recipient": { "@id": "https://www.tegosaputra.web.id/#person" }
           }
         ]
       }

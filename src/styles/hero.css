@@ -363,8 +363,8 @@
 
 @media (max-width: 640px) {
   .hero-section {
-    margin-top: -64px;
-    padding-top: 64px;
+    margin-top: calc(-1 * var(--header-height));
+    padding-top: var(--header-height);
   }
 
   .hero-stage {

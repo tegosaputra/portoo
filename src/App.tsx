@@ -8,7 +8,7 @@ import { AboutSection } from "@/components/sections/about-section"
 import { CertificateSection } from "@/components/sections/certificate-section"
 import { ContactSection } from "@/components/sections/contact-section"
 import { HeroSection } from "@/components/sections/hero-section"
-import { GlyphSection } from "@/components/sections/glyph-section"
+import { BlueprintPreloader } from "@/components/ui/blueprint-preloader"
 import { ProjectsSection } from "@/components/sections/projects-section"
 import { TechSection } from "@/components/sections/tech-section"
 import { profile } from "@/data/portfolio"
@@ -22,9 +22,17 @@ function App() {
   const [certificateOpen, setCertificateOpen] = useState(false)
   const [showCv, setShowCv] = useState(false)
   const [showTop, setShowTop] = useState(false)
+  const [introExiting, setIntroExiting] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
   const closeProject = useCallback(() => setActiveProject(null), [])
   const closeCv = useCallback(() => setShowCv(false), [])
+  const handleIntroExit = useCallback(() => setIntroExiting(true), [])
+  const handleIntroComplete = useCallback(() => {
+    setIntroExiting(true)
+    setIntroDone(true)
+  }, [])
   const hasModal = Boolean(activeProject || certificateOpen || showCv)
+  const introBlocking = !introExiting && !introDone
 
   const { lenisRef } = useLenis()
 
@@ -44,7 +52,8 @@ function App() {
   useEffect(() => {
     const lenis = lenisRef.current
     document.body.classList.toggle("modal-open", hasModal)
-    if (hasModal) {
+    document.body.classList.toggle("preloader-open", introBlocking)
+    if (hasModal || introBlocking) {
       lenis?.stop()
     } else {
       lenis?.start()
@@ -52,38 +61,53 @@ function App() {
 
     return () => {
       document.body.classList.remove("modal-open")
+      document.body.classList.remove("preloader-open")
       lenis?.start()
     }
-  }, [hasModal, lenisRef])
+  }, [hasModal, introBlocking, lenisRef])
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={() => {
+          setIntroExiting(true)
+          setIntroDone(true)
+        }}
+      >
         Skip to main content
       </a>
+      {!introDone ? (
+        <BlueprintPreloader
+          name={profile.name}
+          onExitStart={handleIntroExit}
+          onComplete={handleIntroComplete}
+        />
+      ) : null}
       <FlickeringGrid />
       <ScrollProgress />
-      <Header />
-      <main id="main-content">
-        <GlyphSection>
+      <div inert={introBlocking || undefined}>
+        <Header />
+        <main id="main-content">
           <HeroSection onOpenProject={setActiveProject} />
-        </GlyphSection>
-        <AboutSection onOpenCv={() => setShowCv(true)} />
-        <ProjectsSection onOpenProject={setActiveProject} />
-        <CertificateSection onOpenChange={setCertificateOpen} />
-        <TechSection />
-        <ContactSection />
-      </main>
-      {showTop ? (
-        <button className="scroll-top" type="button" onClick={scrollTop} aria-label="Scroll to top">
-          <ArrowUp size={18} />
-        </button>
-      ) : null}
-      <footer className="site-footer">
-        <span>{profile.name}</span>
-        <span>{year}</span>
-        <span>Portfolio and selected work</span>
-      </footer>
+          <AboutSection onOpenCv={() => setShowCv(true)} />
+          <ProjectsSection onOpenProject={setActiveProject} />
+          <CertificateSection onOpenChange={setCertificateOpen} />
+          <TechSection />
+          <ContactSection />
+        </main>
+        {showTop ? (
+          <button className="scroll-top" type="button" onClick={scrollTop} aria-label="Scroll to top">
+            <ArrowUp size={18} />
+          </button>
+        ) : null}
+        <footer className="site-footer">
+          <span>{profile.name}</span>
+          <span>{year}</span>
+          <span>Portfolio and selected work</span>
+        </footer>
+      </div>
       {activeProject ? (
         <ProjectModal project={activeProject} onClose={closeProject} />
       ) : null}

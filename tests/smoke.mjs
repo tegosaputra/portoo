@@ -55,9 +55,7 @@ try {
   page.on('response', response => { if (response.url().startsWith(baseUrl) && /\/(assets|icons)\//.test(response.url()) && response.status() >= 400) missingAssets.push(response.url()) })
   page.on('pageerror', e => errors.push(e.message))
   await page.goto(baseUrl)
-  await page.locator('[data-gp-ready]').waitFor()
-  assert(await page.locator('.glyph-front').innerText().then(t=>/tego saputra/i.test(t)))
-  await page.locator('[data-gp-enter]').focus(); await page.keyboard.press('Enter')
+  await page.locator('.bp-root').waitFor({ state: 'detached', timeout: 5000 })
   await page.locator('#home h1').waitFor()
   for (const id of ['certificates','tech','portfolio','about']) assert.equal(await page.locator(`.hero-layer-tab[href="#${id}"]`).count(),1)
 

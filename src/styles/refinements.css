@@ -58,7 +58,7 @@ body.menu-open { overflow: hidden; }
 .id-card-tags span { font-size: 10px; }
 .id-face-back .id-card-footer { display: none; }
 
-.project-picker { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 24px; }
+.project-picker { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 24px; }
 .project-picker button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px; border: 1px solid var(--line-strong); background: var(--paper); text-align: left; font: 600 12px/1.4 var(--mono); overflow-wrap: anywhere; }
 .project-picker button span { color: var(--muted); }
 .project-picker button[aria-pressed=true] { background: var(--blue-deep); color: white; border-color: var(--blue-deep); }
@@ -76,14 +76,16 @@ body.menu-open { overflow: hidden; }
 .core-stack { display: grid; gap: 10px; padding-bottom: 24px; }
 .core-stack span { font: 12px/1.5 var(--mono); text-transform: uppercase; color: var(--muted); }
 .core-stack strong { font: 700 clamp(18px,2.3vw,28px)/1.4 var(--body); color: var(--blue-deep); }
+.tech-heading h2 { text-transform: uppercase; }
 .tool-grid { display: flex; flex-wrap: wrap; }
 .tech-icon { padding: 10px; min-height: 44px; }
+.tech-dot { width: 6px; height: 6px; border-radius: 1px; background: var(--blue); opacity: 0.72; flex: 0 0 auto; }
 .stack-card h3 { font-size: 20px; }
 .stack-card-title { flex-wrap: wrap; }
 .contact-hero-copy { font: 16px/1.65 var(--body); letter-spacing: 0; text-transform: none; margin-top: 24px; }
 .contact-card { min-width: 0; clip-path: none; }
-.contact-card a { font-size: 13px; }
-.contact-card a:first-of-type { font-size: clamp(14px,1.4vw,18px); color: var(--folder-cyan); }
+.contact-card a { font-size: 13px; margin-top: 12px; }
+.contact-card .contact-email-row > a { font-size: clamp(14px,1.4vw,17px); color: var(--folder-cyan); margin-top: 0; }
 .contact-form input, .contact-form textarea, .contact-form select { font-size: 16px; min-height: 44px; }
 .form-toast { border-left: 4px solid var(--blue); }
 .modal h2 { font-size: clamp(1.8rem,4.6vw,4rem); line-height: 1.1; overflow-wrap: anywhere; clear: both; }

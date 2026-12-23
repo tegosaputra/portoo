@@ -1,4 +1,4 @@
-import { AtSign, Bot, Code2, Cpu, Database, Globe2, Mail, Server, ShieldCheck, Smartphone } from "lucide-react"
+import { AtSign, Bot, Code2, Cpu, Database, Globe2, Mail, MessageCircle, Server, ShieldCheck, Smartphone } from "lucide-react"
 import type {
   Certificate,
   NavItem,
@@ -35,8 +35,14 @@ const instagramUsername = "tegosptraa_"
 const socials: Social[] = [
   { label: "GitHub", handle: githubUsername, href: githubUrl, icon: Code2 },
   {
+    label: "WhatsApp",
+    handle: "+62 852-1321-4795",
+    href: "https://wa.me/6285213214795",
+    icon: MessageCircle,
+  },
+  {
     label: "LinkedIn",
-    handle: "Tego",
+    handle: "Tego Saputra",
     href: "https://www.linkedin.com/in/tego-saputra-893782383/",
     icon: Globe2,
   },
@@ -52,7 +58,7 @@ const socials: Social[] = [
 const timeline: TimelineEntry[] = [
   {
     type: "education",
-    institution: "Teknologi Informasi",
+    institution: "Politeknik Negeri Lampung",
     program: "D3 Manajemen Informatika",
     period: "2024 - Sekarang",
     description:
@@ -60,11 +66,11 @@ const timeline: TimelineEntry[] = [
   },
   {
     type: "experience",
-    institution: "Personal Full-Stack Projects",
-    program: "ABSENAPEL & CARIMAKAN",
+    institution: "Personal & Campus Full-Stack Systems",
+    program: "6 Web Apps & 2 HKI",
     period: "2025 - 2026",
     description:
-      "Membangun dan merilis proyek web full-stack mandiri dari perancangan arsitektur, integrasi database, hingga live deployment.",
+      "Membangun dan merilis 6 proyek web full-stack dari perancangan arsitektur, integrasi database, hingga live deployment produksi.",
   },
 ]
 
@@ -564,9 +570,9 @@ const techStack: TechStackGroup[] = [
   },
   { category: "Database", icon: Database, values: ["PostgreSQL", "MySQL / MariaDB", "Supabase"] },
   { category: "Mobile", icon: Smartphone, values: ["Flutter", "Dart", "Android"] },
-  { category: "AI & voice", icon: Bot, values: ["Vercel AI SDK", "Google Gemini", "OpenAI API", "SpeechRecognition", "pyttsx3"] },
+  { category: "AI & Voice", icon: Bot, values: ["Vercel AI SDK", "Google Gemini", "OpenAI API", "SpeechRecognition", "pyttsx3"] },
   {
-    category: "Security & tooling",
+    category: "Security & Tooling",
     icon: ShieldCheck,
     values: ["JWT", "Bcrypt", "Zod", "Joi", "Playwright", "Vitest", "Docker", "GitHub", "Netlify", "Vercel"],
   },

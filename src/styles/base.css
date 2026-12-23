@@ -69,7 +69,8 @@ body.modal-open footer {
   filter: blur(2px);
 }
 
-body.modal-open {
+body.modal-open,
+body.preloader-open {
   overflow: hidden;
 }
 

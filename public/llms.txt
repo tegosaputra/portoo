@@ -1,21 +1,37 @@
 # Tego Saputra Portfolio
 
-Portfolio website for Tego Saputra, a full-stack web developer focused on React, Vite, Tailwind CSS, Node.js, Prisma, PostgreSQL, and Supabase projects.
+Portfolio website for Tego Saputra, a Full-Stack Web Developer & Software Engineer (D3 Manajemen Informatika, Politeknik Negeri Lampung) focused on React, Next.js, TypeScript, Node.js, Express, Prisma ORM, PostgreSQL, and Supabase.
 
 ## Important Links
 
-- [Home](https://tegosaputra.web.id/)
-- [Projects](https://tegosaputra.web.id/#portfolio)
-- [Contact](https://tegosaputra.web.id/#contact)
-- [CV](https://tegosaputra.web.id/assets/tego-saputra-cv.pdf)
+- [Home](https://www.tegosaputra.web.id/)
+- [About](https://www.tegosaputra.web.id/#about)
+- [Projects](https://www.tegosaputra.web.id/#portfolio)
+- [Certificates](https://www.tegosaputra.web.id/#certificates)
+- [Tech Stack](https://www.tegosaputra.web.id/#tech)
+- [Contact](https://www.tegosaputra.web.id/#contact)
+- [CV](https://www.tegosaputra.web.id/assets/tego-saputra-cv.pdf)
 - [GitHub](https://github.com/tegosaputra)
 - [LinkedIn](https://www.linkedin.com/in/tego-saputra-893782383/)
+- [Instagram](https://www.instagram.com/tegosptraa_/)
 
-## Project Highlights
+## Project Highlights (6 Selected Projects)
 
-- ABSENAPEL: smart attendance application with GPS validation, selfie proof, permission flow, and admin dashboard.
-- CARIMAKAN: local food ordering application with menu catalog, cart, checkout, favorites, reviews, order history, and admin panel.
+- ABSENAPEL (HKI #001678309): Smart attendance application with GPS radius validation, live selfie proof, permission workflow, and admin dashboard.
+- CARIMAKAN: Retro-themed local food ordering web app with menu catalog, cart, checkout, favorites, reviews, order history, and admin panel.
+- POINTER PHOTOBOOTH: Browser-based interactive photo kiosk with live framing overlay, per-slot retake, 4R 300 DPI print output via Print Bridge, and tokenized QR cloud sharing.
+- DECORMOMENT.BDL: Interactive acrylic board rental catalog in Bandar Lampung with automated WhatsApp reservation formatting and local SEO.
+- VENUECONNECT POLINELA: Campus facility booking & rental portal for 15 venues at Politeknik Negeri Lampung with PostgreSQL btree_gist anti-overlap protection, RBAC, and PDF/Excel reporting.
+- SIM ORMAWA & HMJ (HKI #001584450): Multi-tenant student organization management portal for Politeknik Negeri Lampung (8 departments, 43 study programs) with SHA-256 audit logs.
+
+## Credentials (12 Certificates & 2 Copyrights)
+
+- HKI Kemenkum RI No. 001678309 — SMART ATTENDANCE
+- HKI Kemenkum RI No. 001584450 — SIM ORMAWA & HMJ Multi-Tenant
+- OpenAI Academy — AI Foundations, IBM SkillsBuild (AI Agents, Generative AI, IBM Granite, Data), ICGSTM 2026
 
 ## Contact
 
-Email: tegosaputra02@gmail.com
+- Email: tegosaputra02@gmail.com
+- WhatsApp: +62 852-1321-4795
+- Location: Bandar Lampung, Indonesia (GMT+7)
