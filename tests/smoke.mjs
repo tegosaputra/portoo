@@ -69,26 +69,19 @@ try {
     'https://github.com/tegosaputra/venueconnect',
     'https://github.com/Rezafahmi17/pengelolaan-ormawa-hmj-dan-hima',
   ]
-  let projectGeometry
+  const folderTabs = page.locator('.project-folder-tab')
+  assert.equal(await folderTabs.count(), names.length, 'All 6 project folder tabs rendered')
   for (let i=0;i<names.length;i++) {
-    const picker = page.locator('.project-picker button').nth(i)
-    await picker.click()
-    assert.equal(await page.locator('.project-deck-copy h3').innerText(), names[i])
-    assert.equal(await page.locator('.cd-card[data-top="1"] img').getAttribute('alt'),`Preview ${names[i]}`)
-    assert.equal(await page.locator('.project-links a').last().getAttribute('href'),repos[i])
-    const geometry = await page.evaluate(() => {
-      const bounds = selector => {
-        const rect = document.querySelector(selector).getBoundingClientRect()
-        return [rect.x + scrollX, rect.y + scrollY, rect.width, rect.height].map(Math.round)
-      }
-      const image = document.querySelector('.cd-card[data-top="1"] img')
-      return { copy: bounds('.project-deck-copy'), deck: bounds('.project-deck.cd-root'), card: bounds('.cd-card[data-top="1"]'), fit: getComputedStyle(image).objectFit }
-    })
-    assert.equal(geometry.fit, 'cover', 'Project screenshot fills the preview frame')
-    assert(Math.abs(geometry.card[2] / geometry.card[3] - 2) < .02, 'Project preview has a consistent 2:1 ratio')
-    if (projectGeometry) assert.deepEqual(geometry, projectGeometry, 'All project slides share the same layout and size')
-    else projectGeometry = geometry
-    const trigger = page.locator('.project-links button')
+    await folderTabs.nth(i).click()
+    assert.equal(await page.locator('.project-folder-head h3').innerText(), names[i])
+    const card = page.locator('.project-morph-card')
+    assert.equal(await card.locator('.rmc-slide').getAttribute('alt'),`Preview ${names[i]}`)
+    assert.equal(await page.locator('.project-folder-actions a').last().getAttribute('href'),repos[i])
+    const fit = await card.locator('.rmc-slide').evaluate(el => getComputedStyle(el).objectFit)
+    assert.equal(fit, 'contain', 'Project screenshot remains completely intact (uncropped)')
+    await card.hover()
+    assert.equal(await card.getAttribute('data-open'), 'true', 'Morph card opens on hover')
+    const trigger = page.locator('.project-folder-actions button')
     await trigger.click()
     assert((await page.locator('.modal h2').innerText()).includes(names[i]))
     const modal = page.getByRole('dialog')
@@ -101,14 +94,8 @@ try {
     await modal.focus(); await page.keyboard.press('Home'); await page.keyboard.press('PageDown')
     await closeDialog(page, trigger)
   }
-  await page.locator('.project-deck').focus()
-  await page.keyboard.press('ArrowRight')
-  await until(async()=>await page.locator('.project-deck-copy h3').innerText()==='ABSENAPEL','Deck keyboard navigation')
-  const deck = await page.locator('.cd-card[data-top="1"]').boundingBox()
-  await page.mouse.move(deck.x+deck.width*.25,deck.y+deck.height*.5)
-  await page.mouse.down(); await page.mouse.move(deck.x+deck.width*.8,deck.y+deck.height*.5,{steps:10}); await page.mouse.up()
-  await until(async()=>await page.locator('.project-deck-copy h3').innerText()==='CARIMAKAN','Deck drag')
-  assert.equal(await page.locator('.cd-card[data-drag="1"]').count(),0,'Drag overlay cleared')
+  await page.getByRole('button',{name:'Next project',exact:true}).click()
+  assert.equal(await page.locator('.project-folder-head h3').innerText(),'ABSENAPEL','Folder next pager wraps to first project')
 
   const flip = page.locator('.lanyard-flip')
   await flip.click(); assert.equal(await flip.getAttribute('aria-pressed'),'true')
