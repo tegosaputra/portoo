@@ -67,10 +67,10 @@ const timeline: TimelineEntry[] = [
   {
     type: "experience",
     institution: "Personal & Campus Full-Stack Systems",
-    program: "6 Web Apps & 2 HKI",
+    program: "6 Web Apps & 3 HKI",
     period: "2025 - 2026",
     description:
-      "Membangun dan merilis 6 proyek web full-stack dari perancangan arsitektur, integrasi database, hingga live deployment produksi.",
+      "Membangun dan merilis 6 proyek web full-stack dari perancangan arsitektur, integrasi database, hingga live deployment produksi — dengan 3 karya tercatat resmi HKI DJKI.",
   },
 ]
 
@@ -150,6 +150,14 @@ const projects: Project[] = [
       "Penerapan otentikasi JWT dan otorisasi role (mahasiswa vs admin) di Express",
       "Manajemen skema database dan relasi data menggunakan Prisma ORM",
     ],
+    hki: {
+      number: "001678309",
+      applicationNumber: "EC002026256833",
+      issuedAt: "3 Desember 2026",
+      title: "SMART ATTENDANCE: Sistem Informasi Presensi Apel Mahasiswa dengan Validasi Lokasi GPS dan Dokumentasi Swafoto",
+      role: "Pencipta bersama",
+      file: "/assets/hki-smart-attendance.pdf",
+    },
     live: "https://projekmandiri.netlify.app",
     repo: `${githubUrl}/ABSENAPEL`,
   },
@@ -237,54 +245,80 @@ const projects: Project[] = [
     slug: "photobooth",
     name: "POINTER PHOTOBOOTH",
     subtitle: "Interactive Photo Kiosk",
-    roleBadge: "Full-Stack Kiosk Engineer",
+    roleBadge: "Solo Creator · HKI #001684039",
     impactSummary:
-      "Aplikasi kiosk photobooth berbasis browser dengan live framing overlay, retake per kolom, cetak standar 4R (300 DPI) via Print Bridge, dan cloud share QR bertoken.",
-    summary: "Aplikasi kiosk photobooth berbasis web untuk event, expo, wedding, dan kebutuhan komersial.",
+      "Sistem kiosk photobooth berbasis browser (28 frame aktif, timer sesi 6 menit, retake per slot, DSLR & Print Bridge 4R 300 DPI, cloud share QR bertoken) — tercatat resmi HKI DJKI No. 001684039.",
+    summary: "Aplikasi kiosk photobooth berbasis web untuk event, expo, wedding, dan kebutuhan komersial dengan HKI DJKI No. 001684039.",
     description:
-      "POINTER PHOTOBOOTH adalah aplikasi web photobooth kiosk yang memisahkan antarmuka klien dari layanan API dan penyimpanan. Tamu dapat memilih kategori frame, berpose dengan live framing overlay, mengulang foto pada kolom tertentu saja, menyesuaikan kecerahan/kontras, mencetak format 4R (termasuk strip kembar), serta mengunduh hasil lewat QR code.",
-    note: "Membutuhkan izin akses kamera browser untuk mencoba sesi foto.",
+      "POINTER PHOTOBOOTH adalah aplikasi web photobooth kiosk yang dijalankan sebagai 1 proyek terpadu (Next.js 16 + Express 5 API). Tamu dapat memilih dari 28 frame aktif (1–8 slot), berpose dengan live framing overlay atau DSLR Bridge dalam sesi otomatis 6 menit, mengulang foto khusus per slot, menyesuaikan warna, mencetak 4R (300 DPI) via Print Bridge, serta mengunduh hasil lewat QR bertoken privat. Tercatat resmi pada HKI Kementerian Hukum RI (DJKI) No. 001684039 atas nama Tego Saputra sebagai Pencipta & Pemegang Hak Cipta tunggal.",
+    note: "Tercatat resmi pada HKI DJKI Kementerian Hukum RI No. 001684039 (Permohonan EC002026262450, 8 Desember 2026) atas nama Tego Saputra sebagai Pencipta & Pemegang Hak Cipta tunggal. Surat pencatatan tersedia di tombol Surat HKI maupun bagian Certificates. Membutuhkan izin akses kamera browser untuk mencoba sesi foto.",
     screenshot: "/assets/project-photobooth.png",
     screenshotSize: { width: 1440, height: 720 },
-    visual: { eyebrow: "Photo kiosk", lines: ["Per-slot retake", "4R 300 DPI print", "Tokenized QR share"] },
+    visual: { eyebrow: "Photo kiosk", lines: ["28 frames · 6-min timer", "DSLR & 4R Print Bridge", "HKI #001684039"] },
     features: [
-      "Otorisasi sesi operator dengan PIN keypad sentuh dan katalog frame berfilter kategori",
-      "Kamera kiosk dengan live framing overlay, dukungan multi-kamera, dan mirror kamera depan",
-      "Pemeriksaan foto & retake per kolom tanpa menghapus atau mengulang seluruh sesi",
-      "Halaman hasil dua kolom: pengaturan kecerahan/kontras/saturasi serta animasi printer tarik-sobek",
-      "Output cetak tetap 4R (1200×1800 px / 300 DPI), opsi strip kembar, Print Bridge, dan unduh QR bertoken",
+      "Otorisasi sesi operator dengan PIN keypad sentuh dan timer otomatis 6 menit lengkap dengan countdown live",
+      "Katalog 28 frame aktif lintas 7 kategori (Aesthetic, Basic, Creative, Cute, Event, Party, Vintage) untuk 1–8 slot pose",
+      "Kamera kiosk dengan live framing overlay, dukungan multi-kamera/mirror, DSLR Bridge auto-connect (iPad + DSLR + Laptop), serta retake parsial per kolom",
+      "Compositing 1:1 Native HD langsung di browser hingga 4800×7200 px tanpa resampling blur, panel edit warna, dan animasi printer top-down",
+      "Cetak tetap 4R (300 DPI) termasuk strip kembar via Print Bridge dan cloud share QR dengan guest access token terenkripsi & retensi otomatis",
+    ],
+    metrics: [
+      { label: "Active Frames", value: "28" },
+      { label: "Print Output", value: "300 DPI" },
+      { label: "Session Timer", value: "6 Min" },
+      { label: "HKI DJKI", value: "#001684039" },
     ],
     caseStudy: [
       {
         label: "Problem",
-        value: "Photobooth event konvensional sering butuh operator manual untuk mengulang pose tertentu, mengatur layout cetak 4R, dan membagikan file digital ke tamu satu per satu.",
+        value:
+          "Photobooth event konvensional umumnya membutuhkan software desktop berlisensi mahal dan operator manual untuk mengulang pose tertentu, mengatur layout cetak 4R, serta membagikan file digital ke tamu satu per satu.",
       },
       {
         label: "Solution",
-        value: "Membangun kiosk web swalayan dengan komposisi HTML5 Canvas di browser, fitur retake spesifik per kolom, raster cetak 4R 300 DPI siap Print Bridge, dan cloud share QR dengan token akses privat.",
+        value:
+          "Membangun kiosk web swalayan dengan compositing HTML5 Canvas 1:1 Native HD di browser, timer sesi 6 menit, fitur retake spesifik per kolom, integrasi DSLR & Print Bridge 4R (300 DPI), serta distribusi QR bertoken privat.",
       },
       {
         label: "Role",
-        value: "Merancang ulang antarmuka kiosk biru elektrik-lime, membangun alur kamera & canvas compositing di Next.js 16, serta backend Express 5 + Prisma + Cloudflare R2/B2.",
+        value:
+          "Merancang identitas visual kiosk biru elektrik-lime (#0038FF & #CCFF00), membangun seluruh alur kamera & canvas compositing di Next.js 16 + React 19, backend Express 5 + Prisma 5 + Supabase PostgreSQL + B2/R2, hingga pencatatan HKI tunggal.",
       },
       {
         label: "Outcome",
-        value: "Mempercepat alur sesi tamu dari pemilihan frame sampai cetak 4R dan distribusi QR instan, tanpa membebani server saat proses penggabungan gambar.",
+        value:
+          "Menghasilkan sistem photobooth siap produksi untuk event & komersial dengan 28 frame aktif, bebas beban pemrosesan gambar di server, dan diakui resmi melalui pencatatan HKI DJKI No. 001684039.",
       },
       {
         label: "Architecture",
-        value: "Frontend Next.js 16 (Turbopack) + React 19 melakukan compositing 300 DPI di klien, terhubung ke backend Express 5, Prisma 5, Neon PostgreSQL, dan object storage Cloudflare R2 / Backblaze B2.",
+        value:
+          "Satu proyek terpadu di Vercel: Next.js 16 (Turbopack) + React 19 melakukan compositing hingga 4800×7200 px di klien, terhubung ke Express 5 REST API (/api/*), Prisma 5, Supabase PostgreSQL (PgBouncer), Backblaze B2 / Cloudflare R2, serta DSLR & Print Bridge.",
+      },
+      {
+        label: "HKI & Legal",
+        value:
+          "Tercatat resmi pada DJKI Kementerian Hukum RI — Nomor Pencatatan 001684039 (Permohonan EC002026262450, 8 Desember 2026), Jenis Program Komputer, atas nama Tego Saputra sebagai Pencipta & Pemegang Hak Cipta tunggal (pelindungan 50 tahun).",
       },
     ],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express", "Prisma ORM", "PostgreSQL", "Cloudflare R2"],
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express", "Prisma ORM", "Supabase", "PostgreSQL", "Cloudflare R2"],
     challenges: [
-      "Menjaga koordinat slot frame dan rasio cetak 4R (300 DPI) tetap identik antara pratinjau layar, browser print, dan Print Bridge",
-      "Mengelola state retake parsial per kolom agar foto pada slot lain tetap aman tersimpan di memori browser",
+      "Menjaga koordinat slot 28 frame dan rasio cetak 4R (300 DPI) tetap presisi 1:1 antara pratinjau layar, canvas HD hingga 4800×7200 px, browser print, dan Print Bridge",
+      "Mengelola state retake parsial per kolom sekaligus sinkronisasi timer sesi 6 menit dan auto-reset aman ke layar awal",
+      "Menghubungkan alur kamera multi-perangkat (webcam & DSLR Bridge) serta akses arsip QR bertoken privat dengan retensi otomatis",
     ],
     learnings: [
-      "Komposisi raster beresolusi cetak (1200×1800 px) secara client-side dengan HTML5 Canvas",
-      "Integrasi penyimpanan objek S3-compatible (Cloudflare R2 / B2) dengan akses token privat dan retensi otomatis",
+      "Komposisi raster Native HD (1:1 master PNG) secara client-side dengan HTML5 Canvas tanpa membebani bandwidth atau CPU server",
+      "Arsitektur hybrid web-kiosk dengan bridge lokal (DSLR Bridge & Print Bridge) dan object storage S3-compatible (Backblaze B2 / Cloudflare R2)",
+      "Pengelolaan dokumentasi teknis produksi dan proses pendaftaran HKI Program Komputer pada DJKI Kementerian Hukum RI",
     ],
+    hki: {
+      number: "001684039",
+      applicationNumber: "EC002026262450",
+      issuedAt: "8 Desember 2026",
+      title: "POINTER PHOTOBOOTH: aplikasi photobooth berbasis web untuk event, dengan pilihan frame, foto ulang per slot, cetak 4R, dan berbagi hasil via QR code.",
+      role: "Pencipta & Pemegang Hak Cipta tunggal",
+      file: "/assets/hki-pointer-photobooth.pdf",
+    },
     live: "https://photobooth1-swart.vercel.app/",
     repo: `${githubUrl}/PHOTOBOOTH1`,
   },
@@ -450,6 +484,13 @@ const projects: Project[] = [
       "Implementasi arsitektur multi-tenant hierarkis (induk-anak HMJ–HIMA) dan pengujian isolasi akses lintas tenant",
       "Kolaborasi tim terstruktur dengan dokumentasi teknis lengkap, pengujian E2E Playwright, dan proses pendaftaran HKI perangkat lunak",
     ],
+    hki: {
+      number: "001584450",
+      issuedAt: "3 November 2026",
+      title: "Sistem Informasi Manajemen ORMAWA dan HMJ Berbasis Web dengan Arsitektur Multi-Tenant",
+      role: "Pencipta bersama (kolaborasi bersama Reza Fahmi)",
+      file: "/assets/hki-ormawa-hmj.pdf",
+    },
     live: "https://sim-ormawa-polinela.vercel.app/",
     repo: "https://github.com/Rezafahmi17/pengelolaan-ormawa-hmj-dan-hima",
   },
@@ -479,6 +520,17 @@ const certificates: Certificate[] = [
     file: "/assets/hki-smart-attendance.pdf",
     preview: "/assets/hki-smart-attendance.png",
     backPreview: "/assets/hki-smart-attendance-page-2.png",
+    previewSize: { width: 849, height: 1200 },
+  },
+  {
+    slug: "hki-pointer-photobooth",
+    name: "HKI — POINTER PHOTOBOOTH: aplikasi photobooth berbasis web untuk event, dengan pilihan frame, foto ulang per slot, cetak 4R, dan berbagi hasil via QR code",
+    issuer: "Kementerian Hukum Republik Indonesia",
+    recipient: "Tego Saputra (pencipta & pemegang hak cipta tunggal)",
+    issuedAt: "8 Desember 2026 (tanggal permohonan)",
+    credentialId: "Nomor pencatatan: 001684039 · Permohonan: EC002026262450",
+    file: "/assets/hki-pointer-photobooth.pdf",
+    preview: "/assets/hki-pointer-photobooth.png",
     previewSize: { width: 849, height: 1200 },
   },
   {

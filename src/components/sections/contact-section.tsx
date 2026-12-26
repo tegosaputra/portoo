@@ -3,6 +3,7 @@ import { useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { Check, Copy, Mail, Send } from "lucide-react"
 import { SectionReveal } from "@/components/section-reveal"
+import { PearlButton } from "@/components/ui/pearl-button"
 import { profile, socials } from "@/data/portfolio"
 import { staggerContainer, staggerItem } from "@/lib/motion"
 
@@ -101,15 +102,16 @@ export function ContactSection() {
             </div>
             <div className="contact-email-row">
               <a href={`mailto:${profile.email}`}><Mail size={17} /> {profile.email}</a>
-              <button
-                type="button"
-                className="copy-email-button"
+              <PearlButton
+                size="sm"
+                variant="secondary"
+                className="copy-email-pearl"
                 onClick={copyEmail}
                 aria-label="Copy email address"
               >
                 {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
                 <span>{copied ? "Email berhasil disalin!" : "Salin Email"}</span>
-              </button>
+              </PearlButton>
             </div>
             {contactSocials.map(({ label, handle, href, icon: Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer">
@@ -167,9 +169,9 @@ export function ContactSection() {
                     <textarea name="message" aria-label="Message" rows={5} placeholder="Describe your project, timeline, and goals..." required />
                 </motion.label>
                 <motion.div className="contact-submit-row" variants={staggerItem}>
-                  <button className="primary-button" type="submit" disabled={submitting || !configured}>
-                    <Send size={16} /> {submitting ? "Sending" : "Send message"}
-                  </button>
+                  <PearlButton size="md" variant="primary" type="submit" disabled={submitting || !configured}>
+                    <Send size={15} aria-hidden="true" /> {submitting ? "Sending" : "Send message"}
+                  </PearlButton>
                 </motion.div>
               </motion.form>
               {toast ? <div className="form-toast" role="status">

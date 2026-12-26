@@ -3,6 +3,7 @@ import { Download, FileText } from "lucide-react"
 import { AnimatedCounter } from "@/components/animated-counter"
 import { SectionReveal } from "@/components/section-reveal"
 import LanyardBadge from "@/components/ui/lanyard-badge"
+import { PearlButton } from "@/components/ui/pearl-button"
 import { certificates, profile, projects, techStack, timeline } from "@/data/portfolio"
 import { staggerContainer, staggerItem } from "@/lib/motion"
 
@@ -93,12 +94,12 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
               </div>
 
               <div className="about-actions">
-                <button className="primary-button" type="button" onClick={onOpenCv}>
-                  <FileText size={16} /> Preview CV
-                </button>
-                <a className="secondary-button" href={profile.cv} download>
-                  <Download size={16} /> Download CV
-                </a>
+                <PearlButton size="md" variant="primary" onClick={onOpenCv}>
+                  <FileText size={15} aria-hidden="true" /> Preview CV
+                </PearlButton>
+                <PearlButton size="md" variant="secondary" href={profile.cv} download>
+                  <Download size={15} aria-hidden="true" /> Download CV
+                </PearlButton>
               </div>
             </motion.div>
           </div>

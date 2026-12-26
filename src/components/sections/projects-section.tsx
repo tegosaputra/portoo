@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, FileText } from "lucide-react"
 import { SectionReveal } from "@/components/section-reveal"
+import { PearlButton } from "@/components/ui/pearl-button"
 import ReadingMorphCard, { type ReadingStat } from "@/components/ui/reading-morph-card"
 import { projects } from "@/data/portfolio"
 import type { Project } from "@/data/types"
@@ -181,15 +182,15 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
               </div>
 
               <div className="project-folder-actions">
-                <button className="primary-button" type="button" onClick={() => onOpenProject(project)}>
-                  <FileText size={16} aria-hidden="true" /> Case Study
-                </button>
-                <a className="secondary-button" href={project.live} target="_blank" rel="noopener noreferrer">
-                  Live Demo <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-                <a className="secondary-button" href={project.repo} target="_blank" rel="noopener noreferrer">
-                  <Code2 size={16} aria-hidden="true" /> Source Code
-                </a>
+                <PearlButton size="md" variant="primary" onClick={() => onOpenProject(project)}>
+                  <FileText size={15} aria-hidden="true" /> Case Study
+                </PearlButton>
+                <PearlButton size="md" variant="secondary" href={project.live} target="_blank" rel="noopener noreferrer">
+                  Live Demo <ArrowUpRight size={15} aria-hidden="true" />
+                </PearlButton>
+                <PearlButton size="md" variant="secondary" href={project.repo} target="_blank" rel="noopener noreferrer">
+                  <Code2 size={15} aria-hidden="true" /> Source Code
+                </PearlButton>
               </div>
             </div>
           </div>

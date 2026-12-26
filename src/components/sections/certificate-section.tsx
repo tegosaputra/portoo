@@ -1,5 +1,6 @@
 import { Award, FileText } from "lucide-react"
 import { SectionReveal } from "@/components/section-reveal"
+import { PearlButton } from "@/components/ui/pearl-button"
 import PictureRailGallery, { type PictureRailItem } from "@/components/ui/picture-rail-gallery"
 import { certificates } from "@/data/portfolio"
 
@@ -40,13 +41,13 @@ export function CertificateSection({ onOpenChange }: { onOpenChange: (open: bool
               const certificate = certificates[index]
               return (
                 <>
-                  <a className="secondary-button" href={certificate.file} target="_blank" rel="noopener noreferrer">
-                    <FileText size={16} aria-hidden="true" /> Open PDF
-                  </a>
+                  <PearlButton size="md" variant="secondary" href={certificate.file} target="_blank" rel="noopener noreferrer">
+                    <FileText size={15} aria-hidden="true" /> Open PDF
+                  </PearlButton>
                   {certificate.verifyUrl && (
-                    <a className="primary-button" href={certificate.verifyUrl} target="_blank" rel="noopener noreferrer">
-                      <Award size={16} aria-hidden="true" /> Verify
-                    </a>
+                    <PearlButton size="md" variant="primary" href={certificate.verifyUrl} target="_blank" rel="noopener noreferrer">
+                      <Award size={15} aria-hidden="true" /> Verify
+                    </PearlButton>
                   )}
                 </>
               )

@@ -7,6 +7,7 @@ import GlassFolder, {
   type FolderFile,
   type FolderMenuItem,
 } from "@/components/ui/glass-folder-cards"
+import { PearlButton } from "@/components/ui/pearl-button"
 import { certificates, profile, projects, techStack } from "@/data/portfolio"
 import type { Project } from "@/data/types"
 import { staggerContainer, staggerItem } from "@/lib/motion"
@@ -85,11 +86,6 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
             image: "/assets/certificate-qcvcdqayjl.png",
           },
           {
-            name: "ICGSTM 2026",
-            meta: "INTI Univ.",
-            image: "/assets/cert-icgstm-2026.png",
-          },
-          {
             name: "HKI · SIM ORMAWA",
             meta: "No. 001584450",
             image: "/assets/hki-ormawa-hmj.png",
@@ -99,10 +95,15 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
             meta: "No. 001678309",
             image: "/assets/hki-smart-attendance.png",
           },
+          {
+            name: "HKI · POINTER PHOTOBOOTH",
+            meta: "No. 001684039",
+            image: "/assets/hki-pointer-photobooth.png",
+          },
         ],
         menu: [
           { label: "Go to Certificates", onSelect: () => scrollTo("certificates") },
-          { label: "View 2 HKI & 10 Certs", onSelect: () => scrollTo("certificates") },
+          { label: "View 3 HKI & 10 Certs", onSelect: () => scrollTo("certificates") },
         ],
       },
       {
@@ -139,7 +140,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
         files: [
           {
             name: "POINTER PHOTOBOOTH",
-            meta: "Kiosk · 300 DPI",
+            meta: "HKI #001684039",
             image: "/assets/project-photobooth.png",
             projectSlug: "photobooth",
           },
@@ -185,7 +186,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
         appearDelay: 330,
         files: [
           { name: "Curriculum Vitae", meta: "PDF · 2026", href: profile.cv },
-          { name: "6 Web Apps & 2 HKI", meta: "2025 — 2026", art: "aurora" },
+          { name: "6 Web Apps & 3 HKI", meta: "2025 — 2026", art: "aurora" },
           { name: "Polinela · D3 MI", meta: "2024 — Sekarang", art: "glacier" },
           { name: profile.name, meta: "Full-Stack Dev", image: profile.photo },
         ],
@@ -294,37 +295,39 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
           <div className="hero-cover-bottom">
             <p lang="id">{profile.tagline}</p>
             <div className="hero-cover-actions">
-              <a
-                className="hero-cover-link hero-cta-primary"
+              <PearlButton
+                size="md"
+                variant="primary"
                 href="#portfolio"
                 onClick={(event) => {
                   event.preventDefault()
                   scrollTo("portfolio")
                 }}
               >
-                View projects <ArrowRight size={16} aria-hidden="true" />
-              </a>
-              <a className="hero-cover-link hero-cover-link--muted hero-cta-secondary" href={profile.cv} download>
-                <Download size={15} aria-hidden="true" /> Download CV
-              </a>
-              <a
-                className="hero-cover-link hero-cover-link--muted hero-cta-secondary"
+                View projects <ArrowRight size={15} aria-hidden="true" />
+              </PearlButton>
+              <PearlButton size="md" variant="secondary" href={profile.cv} download>
+                <Download size={14} aria-hidden="true" /> Download CV
+              </PearlButton>
+              <PearlButton
+                size="md"
+                variant="secondary"
                 href="#contact"
                 onClick={(event) => {
                   event.preventDefault()
                   scrollTo("contact")
                 }}
               >
-                <Mail size={15} aria-hidden="true" /> Contact
-              </a>
+                <Mail size={14} aria-hidden="true" /> Contact
+              </PearlButton>
               {onOpenProject ? (
-                <button
-                  className="hero-featured-link"
-                  type="button"
+                <PearlButton
+                  size="md"
+                  variant="subtle"
                   onClick={() => onOpenProject(featuredProject)}
                 >
-                  Featured case study <ArrowRight size={15} aria-hidden="true" />
-                </button>
+                  Featured case study <ArrowRight size={14} aria-hidden="true" />
+                </PearlButton>
               ) : null}
             </div>
           </div>

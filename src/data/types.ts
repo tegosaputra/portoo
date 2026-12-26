@@ -48,6 +48,15 @@ export interface ScreenshotSize {
   height: number
 }
 
+export interface ProjectHki {
+  number: string
+  applicationNumber?: string
+  issuedAt: string
+  title: string
+  role: string
+  file: string
+}
+
 export interface Project {
   slug: string
   name: string
@@ -66,6 +75,7 @@ export interface Project {
   metrics?: ProjectMetric[]
   challenges?: string[]
   learnings?: string[]
+  hki?: ProjectHki
   live: string
   repo: string
 }

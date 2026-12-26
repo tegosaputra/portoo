@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { ArrowUpRight, Award, Code2, Download, FileText, X } from "lucide-react"
 import { PortfolioImage } from "@/components/shared/portfolio-image"
+import { PearlButton } from "@/components/ui/pearl-button"
 import { profile } from "@/data/portfolio"
 import type { Certificate, Project } from "@/data/types"
 
@@ -119,13 +120,34 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       </h2>
       <p lang="id">{project.description}</p>
       <div className="modal-actions">
-        <a className="primary-button" href={project.live} target="_blank" rel="noopener noreferrer">
-          <ArrowUpRight size={18} /> Live Demo
-        </a>
-        <a className="secondary-button" href={project.repo} target="_blank" rel="noopener noreferrer">
-          <Code2 size={18} /> Source Code
-        </a>
+        <PearlButton size="md" variant="primary" href={project.live} target="_blank" rel="noopener noreferrer">
+          <ArrowUpRight size={16} aria-hidden="true" /> Live Demo
+        </PearlButton>
+        <PearlButton size="md" variant="secondary" href={project.repo} target="_blank" rel="noopener noreferrer">
+          <Code2 size={16} aria-hidden="true" /> Source Code
+        </PearlButton>
+        {project.hki ? (
+          <PearlButton size="md" variant="secondary" href={project.hki.file} target="_blank" rel="noopener noreferrer">
+            <Award size={16} aria-hidden="true" /> Surat HKI (PDF)
+          </PearlButton>
+        ) : null}
       </div>
+
+      {project.hki ? (
+        <aside className="modal-hki-card" aria-label={`Pencatatan HKI ${project.name}`}>
+          <div className="modal-hki-head">
+            <span className="modal-hki-pill">
+              <Award size={14} aria-hidden="true" /> HKI Terdaftar DJKI · No. {project.hki.number}
+            </span>
+            <span className="modal-hki-date">{project.hki.issuedAt}</span>
+          </div>
+          <p className="modal-hki-title" lang="id">{project.hki.title}</p>
+          <div className="modal-hki-meta">
+            <span>{project.hki.role}</span>
+            {project.hki.applicationNumber ? <span>Permohonan: {project.hki.applicationNumber}</span> : null}
+          </div>
+        </aside>
+      ) : null}
 
       <PortfolioImage
         className="modal-shot"
@@ -134,14 +156,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         width={project.screenshotSize.width}
         height={project.screenshotSize.height}
       />
-      <div className="metrics-row">
-        {project.metrics?.map((metric) => (
-          <span key={metric.label}>
-            <strong>{metric.value}</strong>
-            {metric.label}
-          </span>
-        ))}
-      </div>
+      {project.metrics?.length ? (
+        <div className="metrics-row">
+          {project.metrics.map((metric) => (
+            <span key={metric.label}>
+              <strong>{metric.value}</strong>
+              {metric.label}
+            </span>
+          ))}
+        </div>
+      ) : null}
       <div className="case-study-grid">
         {project.caseStudy.map((item) => (
           <article key={item.label}>
@@ -150,7 +174,26 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </article>
         ))}
       </div>
-      {project.challenges?.length ? <article><h3>Challenges</h3><ul className="modal-list" lang="id">{project.challenges.map((item) => <li key={item}>{item}</li>)}</ul></article> : null}
+      {project.challenges?.length ? (
+        <article>
+          <h3>Challenges</h3>
+          <ul className="modal-list" lang="id">
+            {project.challenges.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {project.learnings?.length ? (
+        <article>
+          <h3>Key Learnings</h3>
+          <ul className="modal-list" lang="id">
+            {project.learnings.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
       <h3>Key Features</h3>
       <ul className="modal-list" lang="id">
         {project.features.map((feature) => (
@@ -186,12 +229,14 @@ function CertificateModal({ certificate, onClose }: { certificate: Certificate; 
         height={certificate.previewSize.height}
       />
       <div className="modal-actions">
-        {certificate.verifyUrl ? <a className="primary-button" href={certificate.verifyUrl} target="_blank" rel="noopener noreferrer">
-          <Award size={18} /> Verify certificate
-        </a> : null}
-        <a className="secondary-button" href={certificate.file} target="_blank" rel="noopener noreferrer">
-          <FileText size={18} /> Open PDF
-        </a>
+        {certificate.verifyUrl ? (
+          <PearlButton size="md" variant="primary" href={certificate.verifyUrl} target="_blank" rel="noopener noreferrer">
+            <Award size={16} aria-hidden="true" /> Verify certificate
+          </PearlButton>
+        ) : null}
+        <PearlButton size="md" variant="secondary" href={certificate.file} target="_blank" rel="noopener noreferrer">
+          <FileText size={16} aria-hidden="true" /> Open PDF
+        </PearlButton>
       </div>
     </Modal>
   )
@@ -207,9 +252,9 @@ function CvModal({ onClose }: { onClose: () => void }) {
       <h2 id="cv-title">CV {profile.name}</h2>
       <iframe className="cv-frame" title={`Preview CV ${profile.name}`} src={profile.cv} />
       <div className="modal-actions">
-        <a className="primary-button" href={profile.cv} download>
-          <Download size={18} /> Download CV
-        </a>
+        <PearlButton size="md" variant="primary" href={profile.cv} download>
+          <Download size={16} aria-hidden="true" /> Download CV
+        </PearlButton>
       </div>
     </Modal>
   )

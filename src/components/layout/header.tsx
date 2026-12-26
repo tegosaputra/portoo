@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Menu, X } from "lucide-react"
+import { PearlButton } from "@/components/ui/pearl-button"
 import { navItems, profile } from "@/data/portfolio"
 import { scrollTo, lockScroll } from "@/lib/scroll"
 
@@ -107,9 +108,9 @@ export function Header() {
       </nav>
 
       <div className="header-right">
-        <a className="header-cv" href={profile.cv} download>
+        <PearlButton className="header-cv-pearl" href={profile.cv} download size="sm" variant="primary">
           Download CV <span aria-hidden="true">→</span>
-        </a>
+        </PearlButton>
         <button
           ref={buttonRef}
           className="menu-button"

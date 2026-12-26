@@ -738,3 +738,93 @@ body.menu-open { overflow: hidden; }
   }
 }
 
+/* 6. Global Pearl Button Harmonization */
+.hero-cover-actions {
+  gap: 10px;
+}
+
+.about-actions {
+  gap: 12px;
+}
+
+.project-folder-actions {
+  gap: 10px;
+}
+
+.modal-actions {
+  gap: 10px;
+}
+
+.contact-email-row .copy-email-pearl {
+  margin-top: 0;
+}
+
+.project-folder-nav-btn,
+.scroll-top,
+.menu-button,
+.modal-close,
+.lanyard-flip {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background-color: #0b0e14 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 0.18rem 0.5rem rgba(255, 255, 255, 0.32),
+    inset 0 -0.08rem 0.22rem rgba(0, 0, 0, 0.78),
+    inset 0 -0.28rem 0.55rem rgba(255, 255, 255, 0.44),
+    0 10px 18px -8px rgba(0, 0, 0, 0.42),
+    0 4px 8px -4px rgba(0, 0, 0, 0.65) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.project-folder-nav-btn:hover,
+.scroll-top:hover,
+.menu-button:hover,
+.modal-close:hover,
+.lanyard-flip:hover {
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 0.2rem 0.45rem rgba(255, 255, 255, 0.46),
+    inset 0 -0.08rem 0.22rem rgba(0, 0, 0, 0.78),
+    inset 0 -0.32rem 0.62rem rgba(255, 255, 255, 0.68),
+    0 14px 22px -8px rgba(0, 0, 0, 0.48),
+    0 5px 10px -4px rgba(0, 0, 0, 0.72) !important;
+}
+
+.project-folder-nav-btn:active,
+.scroll-top:active,
+.menu-button:active,
+.modal-close:active,
+.lanyard-flip:active {
+  transform: translateY(2px) !important;
+}
+
+@media (max-width: 640px) {
+  .header-cv-pearl .wrap {
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 10px;
+  }
+
+  .hero-cover-actions .pearl-button[data-size="md"] .wrap {
+    padding: 9px 15px;
+    font-size: 10.5px;
+  }
+
+  .project-folder-actions .pearl-button,
+  .contact-submit-row .pearl-button {
+    width: 100%;
+  }
+
+  .about-actions .pearl-button {
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-cv-pearl .wrap {
+    padding: 8px 10px;
+    font-size: 9.5px;
+  }
+}
+
