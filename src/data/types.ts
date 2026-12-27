@@ -63,6 +63,7 @@ export interface Project {
   subtitle: string
   roleBadge?: string
   impactSummary?: string
+  highlights?: string[]
   summary: string
   note: string
   screenshot: string

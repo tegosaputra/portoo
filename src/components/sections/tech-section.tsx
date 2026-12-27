@@ -14,9 +14,9 @@ export function TechSection() {
             <span />
             <p>Core Catalog</p>
           </div>
-          <p lang="id">
-            Perangkat dan teknologi yang sehari-hari saya gunakan untuk membangun aplikasi web full-stack,
-            sistem informasi, aplikasi mobile, hingga integrasi model AI.
+          <p>
+            Tools and technologies I work with across user interfaces, backend services,
+            data storage, and cloud delivery.
           </p>
         </div>
         <div className="core-stack" aria-label="Core technologies"><span>Core technologies</span><strong>React / Next.js / Node.js / PostgreSQL</strong></div>

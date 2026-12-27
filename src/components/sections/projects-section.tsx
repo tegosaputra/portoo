@@ -127,7 +127,7 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                 fontHref={null}
               />
               <p className="project-folder-caption">
-                Hover atau tap kartu untuk morph preview — screenshot tampil utuh tanpa terpotong.
+                Hover or tap card to preview project summary.
               </p>
             </div>
 
@@ -164,12 +164,12 @@ export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
                 <strong>{project.subtitle}</strong>
               </div>
 
-              <p className="project-folder-summary" lang="id">
-                {project.impactSummary ?? project.description}
+              <p className="project-folder-summary">
+                {project.impactSummary ?? project.summary}
               </p>
 
-              <ul className="project-folder-highlights" lang="id">
-                {project.features.slice(0, 3).map((feature) => (
+              <ul className="project-folder-highlights">
+                {(project.highlights ?? project.features.slice(0, 3)).map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>

@@ -91,8 +91,8 @@ export function ContactSection() {
           <div>
             <p className="section-kicker">Contact / Collaboration</p>
             <h2>Work<br />with me.</h2>
-            <p className="contact-hero-copy" lang="id">
-              Punya ide proyek, kebutuhan website untuk bisnis, atau ingin berdiskusi seputar peluang kerja sama? Pintu diskusi selalu terbuka.
+            <p className="contact-hero-copy">
+              Open to software engineering roles, select freelance projects, and meaningful technical collaborations. Reach out directly or share your brief below.
             </p>
           </div>
           <aside className="contact-card">
@@ -110,7 +110,7 @@ export function ContactSection() {
                 aria-label="Copy email address"
               >
                 {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-                <span>{copied ? "Email berhasil disalin!" : "Salin Email"}</span>
+                <span>{copied ? "Email copied!" : "Copy Email"}</span>
               </PearlButton>
             </div>
             {contactSocials.map(({ label, handle, href, icon: Icon }) => (
@@ -183,13 +183,13 @@ export function ContactSection() {
           <aside className="contact-side-info">
             <div className="status-card">
               <div className="status-card-heading"><span /> <h3>Current status</h3></div>
-              <p>Saat ini <strong>terbuka</strong> untuk proyek freelance, magang, maupun posisi full-time.</p>
+              <p>Currently <strong>available</strong> for freelance projects, internships, and full-time engineering opportunities.</p>
               <div className="status-tags"><span>Full-Stack</span><span>Frontend &amp; API</span></div>
             </div>
             <div className="operating-base">
               <span>Operating base</span>
               <strong>Indonesia,<br />GMT+7</strong>
-              <small>Terbuka untuk kolaborasi remote &amp; on-site</small>
+              <small>Available for remote &amp; on-site collaboration</small>
             </div>
           </aside>
         </div>

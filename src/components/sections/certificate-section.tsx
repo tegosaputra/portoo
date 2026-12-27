@@ -27,16 +27,16 @@ export function CertificateSection({ onOpenChange }: { onOpenChange: (open: bool
         <div className="certificate-gallery-heading">
           <p className="section-kicker">Credentials / Learning archive</p>
           <h2>Certificates<span>.</span></h2>
-          <p lang="id">Koleksi pencatatan hak cipta, sertifikasi kursus, eksplorasi AI &amp; data, serta partisipasi forum teknologi.</p>
+          <p>Registered intellectual property (HKI) and verified credentials reflecting continuous growth across software engineering, AI, and data.</p>
         </div>
         <div className="certificate-rail-wrap">
           <PictureRailGallery
             items={railItems}
             aria-label="Certificate gallery"
-            caption="Geser galeri sertifikat atau klik bingkai untuk melihat dokumen dan verifikasi resmi."
+            caption="Drag or click any framed credential to inspect details and open the official PDF."
             autoplay={false}
             onOpenChange={(index) => onOpenChange(index !== null)}
-            labels={{ front: "Depan", back: "Belakang", close: "Tutup", open: "Klik untuk melihat detail" }}
+            labels={{ front: "Front", back: "Back", close: "Close", open: "Click to inspect" }}
             renderDetailActions={(_, index) => {
               const certificate = certificates[index]
               return (

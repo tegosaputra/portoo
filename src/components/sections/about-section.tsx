@@ -57,8 +57,8 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
                   <div className="id-card-top"><span>TEGO.DEV</span></div>
                   <span className="id-card-kicker">Core ethos</span>
                   <strong>Clean logic,<br />solid UI.</strong>
-                  <p lang="id">Menghubungkan arsitektur data yang kokoh dengan antarmuka yang nyaman digunakan.</p>
-                  <div className="id-card-tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+                  <p>Bridging reliable system architecture with clear, effortless user experiences.</p>
+                  <div className="id-card-tags"><span>Full-Stack</span><span>APIs</span><span>Systems</span></div>
                   <div className="id-card-footer"><span>INDONESIA / GMT+7</span><span>2026</span></div>
                 </div>}
               />
@@ -68,8 +68,8 @@ export function AboutSection({ onOpenCv }: AboutSectionProps) {
               <div className="about-copy-heading">
                 <span>Profile overview</span>
               </div>
-              <p lang="id">
-                Saya adalah mahasiswa Manajemen Informatika yang berfokus pada pengembangan web full-stack. Saya menyukai proses membangun produk dari nol—mulai dari merancang antarmuka yang bersih di React, menyusun logika API di Express, hingga mengelola relasi data di PostgreSQL.
+              <p>
+                Software engineer focused on building end-to-end digital products from concept to production — balancing intuitive user experience, dependable system logic, and clean data architecture.
               </p>
 
               <div className="about-details">

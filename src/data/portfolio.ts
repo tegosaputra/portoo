@@ -22,7 +22,7 @@ const profile: Profile = {
   email: "tegosaputra02@gmail.com",
   status: "Available for Projects & Opportunities",
   tagline:
-    "Membangun aplikasi web full-stack dari rancangan antarmuka, logika API, hingga skema database. Fokus pada kode yang terstruktur, kinerja ringan, dan pengalaman pengguna yang nyaman.",
+    "Turning complex requirements into clear, maintainable software — backed by 6 deployed applications and 3 registered software copyrights (HKI).",
   photo: "/assets/profile-tego.jpeg",
   cv: "/assets/tego-saputra-cv.pdf?v=20261207-team-template-v4",
   formspreeEndpoint: formEndpoint,
@@ -60,17 +60,17 @@ const timeline: TimelineEntry[] = [
     type: "education",
     institution: "Politeknik Negeri Lampung",
     program: "D3 Manajemen Informatika",
-    period: "2024 - Sekarang",
+    period: "2024 – Present",
     description:
-      "Fokus pada pengembangan aplikasi web, basis data, dan rekayasa perangkat lunak full-stack melalui proyek praktis.",
+      "Focused on software engineering, data systems, and building practical end-to-end digital applications.",
   },
   {
     type: "experience",
     institution: "Personal & Campus Full-Stack Systems",
     program: "6 Web Apps & 3 HKI",
-    period: "2025 - 2026",
+    period: "2025 – 2026",
     description:
-      "Membangun dan merilis 6 proyek web full-stack dari perancangan arsitektur, integrasi database, hingga live deployment produksi — dengan 3 karya tercatat resmi HKI DJKI.",
+      "Designed, engineered, and delivered 6 production applications from system architecture to live deployment, including 3 registered software copyrights (HKI).",
   },
 ]
 
@@ -81,9 +81,14 @@ const projects: Project[] = [
     subtitle: "Smart Attendance",
     roleBadge: "Full-Stack Developer · HKI #001678309",
     impactSummary:
-      "Sistem presensi apel akademik dengan kunci radius GPS dan bukti selfie langsung, lengkap dengan rekap admin real-time.",
+      "Academic roll-call attendance platform with location-verified check-ins, live photo proof, and real-time administrative reporting — registered under HKI #001678309.",
+    highlights: [
+      "Automated location-radius verification on every student check-in",
+      "Live camera proof and structured digital leave approval workflow",
+      "Real-time administrative dashboard for schedules, zones, and reports",
+    ],
     summary:
-      "Web absensi apel digital dengan validasi radius GPS, selfie kamera langsung, perizinan, dan dashboard rekap admin.",
+      "Digital roll-call attendance web application with GPS radius verification, live camera capture, leave management, and admin analytics.",
     note: "Tego Saputra tercatat sebagai pencipta bersama SMART ATTENDANCE (No. 001678309, permohonan EC002026256833 tanggal 3 Desember 2026). Surat pencatatan tersedia di bagian Certificates. Demo Netlify mungkin membutuhkan beberapa detik saat cold-start.",
     screenshot: "/assets/project-absenapel.png",
     screenshotSize: { width: 1918, height: 943 },
@@ -167,9 +172,14 @@ const projects: Project[] = [
     subtitle: "Local Food Ordering",
     roleBadge: "Full-Stack Developer",
     impactSummary:
-      "Platform pesan kuliner lokal bertema retro dengan alur belanja lengkap, mulai dari katalog menu hingga panel pesanan penjual.",
+      "Distinctive local food ordering platform covering the full commerce journey — from menu discovery and validated checkout to live order management.",
+    highlights: [
+      "Searchable menu catalog with curated recommendations and customer reviews",
+      "Seamless shopping cart, validated checkout, order history, and favorites",
+      "Merchant dashboard for menu, category, and live order fulfillment",
+    ],
     summary:
-      "Web pemesanan makanan lokal bertema retro dengan fitur keranjang, checkout, riwayat pesanan, ulasan, dan panel admin.",
+      "Retro-styled local food ordering web application featuring persistent cart, checkout validation, reviews, and an order management dashboard.",
     note: "Demo Netlify mungkin membutuhkan beberapa detik saat cold-start.",
     screenshot: "/assets/project-carimakan.png",
     screenshotSize: { width: 1918, height: 946 },
@@ -247,8 +257,13 @@ const projects: Project[] = [
     subtitle: "Interactive Photo Kiosk",
     roleBadge: "Solo Creator · HKI #001684039",
     impactSummary:
-      "Sistem kiosk photobooth berbasis browser (28 frame aktif, timer sesi 6 menit, retake per slot, DSLR & Print Bridge 4R 300 DPI, cloud share QR bertoken) — tercatat resmi HKI DJKI No. 001684039.",
-    summary: "Aplikasi kiosk photobooth berbasis web untuk event, expo, wedding, dan kebutuhan komersial dengan HKI DJKI No. 001684039.",
+      "Self-service browser photobooth kiosk with 28 active frames, timed sessions, per-slot retakes, studio-grade 4R printing, and private QR sharing — HKI #001684039.",
+    highlights: [
+      "Operator PIN authorization with an automated 6-minute live session timer",
+      "28 active frames across 7 categories with full-resolution client-side compositing",
+      "Per-slot retake, external camera & 4R print integration, and private QR sharing",
+    ],
+    summary: "Web-based photobooth kiosk system for events, expos, weddings, and commercial venues — registered under HKI #001684039.",
     description:
       "POINTER PHOTOBOOTH adalah aplikasi web photobooth kiosk yang dijalankan sebagai 1 proyek terpadu (Next.js 16 + Express 5 API). Tamu dapat memilih dari 28 frame aktif (1–8 slot), berpose dengan live framing overlay atau DSLR Bridge dalam sesi otomatis 6 menit, mengulang foto khusus per slot, menyesuaikan warna, mencetak 4R (300 DPI) via Print Bridge, serta mengunduh hasil lewat QR bertoken privat. Tercatat resmi pada HKI Kementerian Hukum RI (DJKI) No. 001684039 atas nama Tego Saputra sebagai Pencipta & Pemegang Hak Cipta tunggal.",
     note: "Tercatat resmi pada HKI DJKI Kementerian Hukum RI No. 001684039 (Permohonan EC002026262450, 8 Desember 2026) atas nama Tego Saputra sebagai Pencipta & Pemegang Hak Cipta tunggal. Surat pencatatan tersedia di tombol Surat HKI maupun bagian Certificates. Membutuhkan izin akses kamera browser untuk mencoba sesi foto.",
@@ -328,8 +343,13 @@ const projects: Project[] = [
     subtitle: "Acrylic Board Rental",
     roleBadge: "Frontend & Web Engineer",
     impactSummary:
-      "Katalog interaktif sewa papan akrilik di Bandar Lampung yang langsung terhubung ke chat WhatsApp dengan format pesanan otomatis.",
-    summary: "Website katalog dan pemesanan sewa papan ucapan akrilik di Bandar Lampung.",
+      "Interactive rental catalog for custom acrylic boards in Bandar Lampung, pairing visual browsing with streamlined one-tap WhatsApp inquiries.",
+    highlights: [
+      "Responsive product showcase with curated gallery, transparent pricing, and FAQ",
+      "Automated booking inquiry generator connected directly to WhatsApp",
+      "Fast mobile performance and local search visibility optimization",
+    ],
+    summary: "Interactive web catalog and WhatsApp reservation flow for an acrylic greeting-board rental business in Bandar Lampung.",
     description:
       "DECORMOMENT.BDL adalah web katalog untuk bisnis penyewaan papan ucapan akrilik. Pengunjung dapat meninjau galeri variasi papan, pricelist, testimoni, dan melakukan reservasi langsung melalui pesan WhatsApp yang sudah diformat rapi.",
     note: "Pemesanan diteruskan langsung ke WhatsApp admin bisnis.",
@@ -383,8 +403,13 @@ const projects: Project[] = [
     subtitle: "Campus Facility Booking",
     roleBadge: "Full-Stack Developer",
     impactSummary:
-      "Portal reservasi, peminjaman internal, dan penyewaan 15 gedung Politeknik Negeri Lampung dengan proteksi anti-bentrok di level database PostgreSQL.",
-    summary: "Sistem informasi reservasi, peminjaman internal, dan penyewaan gedung kampus Politeknik Negeri Lampung.",
+      "Centralized facility reservation and rental portal for 15 campus venues, featuring conflict-free scheduling and multi-role approval workflows.",
+    highlights: [
+      "15 campus venues with real-time availability calendars and official fee schedules",
+      "Database-enforced schedule protection preventing overlapping bookings",
+      "Multi-role approvals, key handover tracking, and PDF/Excel reporting",
+    ],
+    summary: "Campus facility reservation, internal booking, and public rental system for 15 venues at Politeknik Negeri Lampung.",
     description:
       "VenueConnect Polinela menyatukan layanan peminjaman gedung internal (Mahasiswa, Dosen, Teknisi) dan penyewaan eksternal masyarakat umum dalam satu alur terintegrasi — mulai dari cek kalender real-time, verifikasi berkas Rumah Tangga & pembayaran BLU, serah-terima kunci, hingga ekspor rekap PDF dan Excel.",
     note: "Aktif di produksi pada domain veneuconnect.web.id (VPS Ubuntu + Nginx + PM2 + SSL).",
@@ -438,8 +463,13 @@ const projects: Project[] = [
     subtitle: "Multi-Tenant Student Org Portal",
     roleBadge: "Co-Creator · HKI #001584450",
     impactSummary:
-      "Portal manajemen organisasi mahasiswa berbasis Multi-Tenant untuk Politeknik Negeri Lampung (8 jurusan, 43 prodi) — kolaborasi bersama Reza Fahmi dengan hak cipta tercatat HKI No. 001584450.",
-    summary: "Sistem informasi manajemen multi-tenant untuk ORMAWA/UKM, HMJ, dan HIMA Politeknik Negeri Lampung (kolaborasi bersama Reza Fahmi).",
+      "Multi-tenant management portal for campus student organizations across 8 departments and 43 study programs — registered under HKI #001584450.",
+    highlights: [
+      "Strict multi-tenant data isolation across four organizational permission tiers",
+      "Structured workflows for work programs, proposals, financial records, and inventory",
+      "Tamper-evident audit trails spanning 8 departments and 43 study programs",
+    ],
+    summary: "Multi-tenant management system for student organizations (ORMAWA, HMJ, and HIMA) at Politeknik Negeri Lampung.",
     description:
       "SIM ORMAWA & HMJ adalah portal web terpusat berbasis arsitektur Multi-Tenant untuk mengelola kepengurusan, program kerja, proposal kegiatan, anggaran keuangan, realisasi LPJ, dan inventaris organisasi mahasiswa Polinela. Dikembangkan secara kolaboratif bersama Reza Fahmi dan telah tercatat resmi pada HKI Kementerian Hukum RI (No. 001584450, bukti surat tersedia di bagian Certificates).",
     note: "Proyek kolaborasi bersama Reza Fahmi — bukti pencatatan HKI No. 001584450 dapat dilihat di bagian Certificates.",

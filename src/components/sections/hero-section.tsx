@@ -187,7 +187,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
         files: [
           { name: "Curriculum Vitae", meta: "PDF · 2026", href: profile.cv },
           { name: "6 Web Apps & 3 HKI", meta: "2025 — 2026", art: "aurora" },
-          { name: "Polinela · D3 MI", meta: "2024 — Sekarang", art: "glacier" },
+          { name: "Polinela · D3 MI", meta: "2024 — Present", art: "glacier" },
           { name: profile.name, meta: "Full-Stack Dev", image: profile.photo },
         ],
         menu: [
@@ -271,7 +271,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
         </nav>
 
         <p className="hero-folder-hint" aria-hidden="true">
-          Swipe / hover to explore · Click folder to fan files · Use ··· or link below to jump
+          Hover to preview · Click folder to open · Select link to jump
         </p>
 
         <motion.div className="hero-cover" variants={staggerItem}>
@@ -285,15 +285,15 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
           </div>
 
           <div className="hero-cover-title">
-            <p className="hero-role-eyebrow">{profile.role} / Indonesia</p>
+            <p className="hero-role-eyebrow">{profile.role} · Indonesia</p>
             <h1>{profile.name}</h1>
-            <p className="hero-value-headline" lang="id">
-              Membangun aplikasi web full-stack yang rapi, cepat, dan siap pakai
+            <p className="hero-value-headline">
+              Designing and engineering reliable digital products — from thoughtful interfaces to scalable backend systems.
             </p>
           </div>
 
           <div className="hero-cover-bottom">
-            <p lang="id">{profile.tagline}</p>
+            <p>{profile.tagline}</p>
             <div className="hero-cover-actions">
               <PearlButton
                 size="md"

@@ -69,7 +69,7 @@ try {
  const mb=await touch.locator('.picture-rail-panel').boundingBox()
  await swipe(180,mb.y+mb.height*.8,0,-200)
  assert(await touch.locator('.picture-rail-panel').evaluate(el=>el.scrollTop>0 || el.scrollHeight<=el.clientHeight),'Certificate fits or scrolls')
- await touch.getByRole('button',{name:'Tutup',exact:true}).tap();await touch.getByRole('dialog').waitFor({state:'detached'})
+ await touch.getByRole('button',{name:'Close',exact:true}).tap();await touch.getByRole('dialog').waitFor({state:'detached'})
  await scroll(touch,'portfolio');await touch.locator('.project-folder-tab').nth(1).tap();await delay(400)
  assert.equal(await touch.locator('.project-folder-head h3').innerText(),'CARIMAKAN','Touch folder tab switches project')
  await touch.locator('.project-morph-card').tap();await delay(400)
