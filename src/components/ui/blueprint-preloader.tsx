@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react"
 import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion, useSpring, useTransform } from "motion/react"
 import { PearlButton } from "@/components/ui/pearl-button"
 
 export interface BlueprintPreloaderProps {
@@ -24,6 +25,7 @@ type Phase = "loading" | "ready" | "exiting" | "done"
 const STATUS_LINES = ["Preparing portfolio", "Loading selected work", "Ready — Press Enter"]
 const EXIT_MS = 560
 const REDUCED_EXIT_MS = 200
+const CARD_SPRING = { stiffness: 200, damping: 22, mass: 0.7 }
 
 function easeOutCubic(t: number): number {
   if (t <= 0) return 0
@@ -46,6 +48,31 @@ export function BlueprintPreloader({
   const rootRef = useRef<HTMLDivElement>(null)
   const onExitStartRef = useRef(onExitStart)
   const onCompleteRef = useRef(onComplete)
+  const reducedMotion = useReducedMotion()
+  const pointerX = useSpring(0.5, CARD_SPRING)
+  const pointerY = useSpring(0.5, CARD_SPRING)
+  const engagement = useSpring(0, CARD_SPRING)
+  const rotateX = useTransform(pointerY, [0, 1], [12, -12])
+  const rotateY = useTransform(pointerX, [0, 1], [-14, 14])
+  const scale = useTransform(engagement, [0, 1], [1, 1.025])
+  const lightX = useTransform(pointerX, (value) => `${value * 100}%`)
+  const lightY = useTransform(pointerY, (value) => `${value * 100}%`)
+  const foilStyle = { "--bp-light-x": lightX, "--bp-light-y": lightY, opacity: engagement }
+
+  function trackPointer(event: PointerEvent<HTMLDivElement>) {
+    if (reducedMotion || !event.isPrimary || phaseRef.current === "exiting") return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    pointerX.set(Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width)))
+    pointerY.set(Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)))
+    engagement.set(1)
+  }
+
+  function resetPointer() {
+    pointerX.set(0.5)
+    pointerY.set(0.5)
+    engagement.set(0)
+  }
 
   useEffect(() => {
     onExitStartRef.current = onExitStart
@@ -152,9 +179,19 @@ export function BlueprintPreloader({
         <div className="bp-grid" />
       </div>
 
-      <div className="bp-stage">
-        <div className="bp-card">
+      <div
+        className="bp-stage"
+        onPointerEnter={trackPointer}
+        onPointerMove={trackPointer}
+        onPointerLeave={resetPointer}
+        onPointerCancel={resetPointer}
+        onPointerUp={(event) => {
+          if (event.pointerType === "touch" && event.isPrimary) resetPointer()
+        }}
+      >
+        <motion.div className="bp-card" style={{ rotateX, rotateY, scale }}>
           <div className="bp-card-sheen" aria-hidden="true" />
+          <motion.div className="bp-card-foil" aria-hidden="true" style={foilStyle} />
 
           <div className="bp-card-top">
             <span className="bp-brand-pill">{brand}</span>
@@ -201,7 +238,7 @@ export function BlueprintPreloader({
               Enter <ArrowRight size={13} aria-hidden="true" />
             </PearlButton>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   )
