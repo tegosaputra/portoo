@@ -11,7 +11,7 @@ export interface BlueprintPreloaderProps {
   name?: string
   /** Role / location eyebrow above name */
   role?: string
-  /** Total counter duration in ms before reveal. Defaults to 1100ms. */
+  /** Total counter duration in ms before reaching 100% ready state. Defaults to 1100ms. */
   durationMs?: number
   /** Fired as soon as the glass veil begins dissolving so page scroll unlocks immediately. */
   onExitStart?: () => void
@@ -21,10 +21,8 @@ export interface BlueprintPreloaderProps {
 
 type Phase = "loading" | "ready" | "exiting" | "done"
 
-const STATUS_LINES = ["Preparing portfolio", "Loading selected work", "Ready"]
-const READY_HOLD_MS = 140
+const STATUS_LINES = ["Preparing portfolio", "Loading selected work", "Ready — Press Enter"]
 const EXIT_MS = 560
-const REDUCED_HOLD_MS = 150
 const REDUCED_EXIT_MS = 200
 
 function easeOutCubic(t: number): number {
@@ -45,6 +43,7 @@ export function BlueprintPreloader({
   const [phase, setPhase] = useState<Phase>("loading")
   const [progress, setProgress] = useState(0)
   const phaseRef = useRef<Phase>("loading")
+  const rootRef = useRef<HTMLDivElement>(null)
   const onExitStartRef = useRef(onExitStart)
   const onCompleteRef = useRef(onComplete)
 
@@ -61,6 +60,7 @@ export function BlueprintPreloader({
     onExitStartRef.current?.()
   }, [])
 
+  // Roll counter from 00% -> 100%, then hold at "ready" until the user clicks or presses Enter.
   useEffect(() => {
     const reduced =
       typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -69,8 +69,7 @@ export function BlueprintPreloader({
       phaseRef.current = "ready"
       setProgress(100)
       setPhase("ready")
-      const timer = window.setTimeout(() => triggerExit(), REDUCED_HOLD_MS)
-      return () => window.clearTimeout(timer)
+      return
     }
 
     let raf = 0
@@ -98,17 +97,16 @@ export function BlueprintPreloader({
 
     raf = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(raf)
-  }, [durationMs, triggerExit])
+  }, [durationMs])
 
+  // Focus the Enter button once loading reaches 100% so pressing Enter/Space works naturally.
   useEffect(() => {
     if (phase !== "ready") return
-    const reduced =
-      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduced) return
-    const timer = window.setTimeout(() => triggerExit(), READY_HOLD_MS)
-    return () => window.clearTimeout(timer)
-  }, [phase, triggerExit])
+    const enterBtn = rootRef.current?.querySelector<HTMLButtonElement>("[data-bp-enter]")
+    enterBtn?.focus({ preventScroll: true })
+  }, [phase])
 
+  // Unmount overlay once the glass dissolve animation finishes.
   useEffect(() => {
     if (phase !== "exiting") return
     const reduced =
@@ -121,10 +119,11 @@ export function BlueprintPreloader({
     return () => window.clearTimeout(timer)
   }, [phase])
 
+  // Allow Enter, Space, or Escape anywhere on the page to enter immediately.
   useEffect(() => {
     if (phase === "exiting" || phase === "done") return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
         event.preventDefault()
         triggerExit()
       }
@@ -140,14 +139,12 @@ export function BlueprintPreloader({
 
   return (
     <div
+      ref={rootRef}
       className="bp-root"
       data-bp-ready="true"
       data-bp-phase={phase}
-      role="progressbar"
-      aria-label={`${name} portfolio loading`}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={progress}
+      role="region"
+      aria-label={`${name} portfolio welcome screen`}
     >
       <div className="bp-backdrop" aria-hidden="true">
         <div className="bp-orb bp-orb--cyan" />
@@ -169,7 +166,14 @@ export function BlueprintPreloader({
             <p className="bp-name">{name}</p>
           </div>
 
-          <div className="bp-progress-block" aria-hidden="true">
+          <div
+            className="bp-progress-block"
+            role="progressbar"
+            aria-label="Loading progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+          >
             <div className="bp-track">
               <div
                 className="bp-fill"
